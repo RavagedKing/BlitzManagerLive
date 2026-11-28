@@ -8,6 +8,24 @@ Version française : [patchnoteFR.md](patchnoteFR.md)
 
 ---
 
+## v0.43 - Three save slots
+
+### Gameplay
+- Up to three independent Manager careers, each in its own slot: playing one changes nothing in the other two.
+- Your current game is kept as it is in slot 1.
+
+### Interface
+- New title screen: the three slots side by side on desktop, stacked on phone, each summed up (club, division, season) with its own Continue or New Game button.
+- Menu per slot: copy to another slot, export, copy or paste the save, import, delete; a confirmation is asked before overwriting a full slot.
+- Importing a save is now done from the title screen, by picking a slot; Options › Data keeps the export of the current game.
+- Greyed "Player Career" block: coming soon.
+
+### Technical
+- A message appears if the browser can no longer save (storage full), instead of failing silently.
+- Slightly heavier file: 811 KB instead of 806 KB.
+
+---
+
 ## v0.42 - Living world, part two
 
 ### Gameplay

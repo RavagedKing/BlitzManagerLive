@@ -775,13 +775,10 @@ html{scroll-padding-top:calc(var(--hh,0px) + 8px);scroll-padding-bottom:calc(var
 .thero h1{font:800 clamp(24px,7.4vw,32px)/1.1 var(--font-display);letter-spacing:.03em;text-wrap:balance}
 .thero h1 span{color:var(--water)}
 .thero .ttag{font-size:14px;color:var(--muted)}
-.tbtns{display:grid;gap:10px}
 .btn.tb{width:100%;min-height:48px;display:grid;justify-items:center;align-content:center;gap:1px;font-size:15px}
 .btn.tb small{font:500 12px/1.3 var(--font-body);opacity:.9;overflow-wrap:anywhere}
 .btn[aria-disabled="true"]{opacity:.6;cursor:not-allowed;border-style:dashed}
 .btn[aria-disabled="true"]:hover{border-color:var(--line-ctl)}
-.tmsg{text-align:center}
-.twarn{border-color:var(--bad)}
 .tnews{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:2px 6px 12px;min-height:182px;display:grid;align-content:start}
 .tnh{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .tnc{font-size:12px;color:var(--muted)}
@@ -793,6 +790,18 @@ html{scroll-padding-top:calc(var(--hh,0px) + 8px);scroll-padding-bottom:calc(var
 .icbtn:focus-visible,.dlgbox:focus-visible{outline:2px solid var(--water);outline-offset:2px}
 .tfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px}
 .tfoot .linkbtn{min-height:32px}
+.tsht{font:600 13px var(--font-body);color:var(--muted);letter-spacing:.06em;text-transform:uppercase;text-align:center}
+.tslots{display:grid;gap:10px}
+.tslot{padding:8px 12px 12px;display:grid;gap:6px;align-content:start}
+.tsh{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:14px}
+.tss{overflow-wrap:anywhere;margin:0}
+.tsb,.tmenu{display:flex;flex-wrap:wrap;gap:8px}
+.tsb .btn{flex:1 1 auto;min-height:44px;padding-inline:10px}
+.tmenu .btn{flex:1 1 100%;min-height:44px;text-align:left}
+.tmenu p{flex:1 1 100%}
+.twarn{border-top:1px solid var(--bad);padding-top:8px}
+.tpc{border:1px dashed var(--line);border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+@media (min-width:900px){.tcol{max-width:760px}.tslots{grid-template-columns:repeat(3,minmax(0,1fr))}.tcol>.tb,.tcol>.tnews{width:100%;max-width:360px;justify-self:center}}
 .stepl{font-size:12px;color:var(--muted);letter-spacing:.04em}
 .flowp input[type="text"],.flowp input:not([type]){font-size:16px}
 .coachf input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface2);color:var(--ink)}
@@ -1175,9 +1184,9 @@ html[data-dlg],html[data-dlg] body{overflow:hidden}
 @media (max-width:420px){.shapes{grid-template-columns:repeat(6,46px);justify-content:space-between}.shape-btn{height:46px;padding:2px}.shape-btn svg{width:36px;height:36px}.swatches{justify-content:space-between}.swatches .sw{width:44px;height:44px}.pxsw{gap:2px}}
 /* UI-89 · rôles typographiques (fiche §2.4) : Normal = corps ; Bold = titres et chiffres clés (poids 600 à 800 → 700, 500 → 400, font-synthesis coupé) ; Condensed = tableaux, légendes, libellés serrés, cloche, toujours en poids 400 (12 px mini) */
 th,td,h3,.ph button,.cgroup h4,.mh,.cmp .lab,.rtag,.legend,.bellmenu,.bcnt,.tag,.fit,.tc,.gtag,.hpleg{font-family:var(--font-cond);font-weight:400}
-:root[data-alt] :is(.thero,.tmsg,.tfoot,.stepl){background:var(--alt-glass);border-radius:12px;box-shadow:0 0 0 6px var(--alt-glass)}
-:root[data-alt] :is(.tmsg,.tfoot){padding-inline:12px}   /* UI-89 : textes de l'écran titre posés hors d'un bloc : verre dessous (même règle que les titres hors bloc ; sur le ciel nu, muted tombait à 4,01:1 le jour et le logo à 2,4:1 sous une bulle) */
-:root[data-alt] .tbtns .btn:not(.primary){background:var(--alt-glass)}   /* UI-89 : boutons du titre sur le ciel : verre dessous */
+:root[data-alt] :is(.thero,.tsht,.tfoot,.stepl){background:var(--alt-glass);border-radius:12px;box-shadow:0 0 0 6px var(--alt-glass)}
+:root[data-alt] :is(.tsht,.tfoot){padding-inline:12px}   /* UI-89 : textes de l'écran titre posés hors d'un bloc : verre dessous (même règle que les titres hors bloc ; sur le ciel nu, muted tombait à 4,01:1 le jour et le logo à 2,4:1 sous une bulle) */
+:root[data-alt] :is(.tcol>.tb,.tpc){background:var(--alt-glass)}   /* UI-89 : boutons du titre sur le ciel : verre dessous */
 
 /* v0.13 (ECO-02, UI-A) : contrats, confirmation de recrutement, ex-contrats */
 .ctl{display:grid}
@@ -3523,7 +3532,8 @@ return Object.keys(N).every(k=>['z','p','c','r','e','b','q','k','t'].includes(k)
 const app=document.getElementById('app');
 let G=null;
 const UI={og:{},prev:null,sect:'accueil',tab:'home',last:lastDef(),ptab:'ov',rtab:'tuto',csel:null,ctab:'ov',bdur:0,sort:'pos',sdir:1,msort:'ovr',mdir:-1,sel:null,msel:null,confirm:null,cedit:false,live:null,timer:null,resDay:null,toastT:null,scr:'title',step:1,draft:{coach:''},saved:null,dlg:null,fs:null,fl:{s:{},m:{}},newsI:0,jf:'all',jn:30,warn:false,xmsg:null,xpend:null,xtxt:null,xpaste:false,xptxt:'',mode:'season',px:{t:0,c:1,s:0,k:0,d:0,z:0,w:4,u:[],r:[],cf:0,xc:0},jt:0,jab:0,jg:0,js:0,cl:'bg',tr:{opp:null,how:'live'},bell:false,ltxt:null,lconf:false};
-const KEY='blitz-manager-v2',PKEY='blitz-manager-prefs';
+const KEY='blitz-manager-v2',PKEY='blitz-manager-prefs',SKEYS=[KEY,KEY+'-2',KEY+'-3'];
+let SLOT=0,SFAIL=false;
 const PREFS={lang:'fr',theme:'dark',nav:'bar',hideWelcome:false,log:true,alt:false,glass:true,altAnim:true,cer:true,manim:true,pdec:true,snd:{fx:true,mus:false,vol:5},tuto:{off:false,seen:[]}};
 let LOGC=null,LOGDEAD=false,LOGBOUND=false;
 const RMQ=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
@@ -3658,13 +3668,13 @@ try{['pointerdown','pointerup','keydown','touchend'].forEach(e=>window.addEventL
 document.addEventListener('visibilitychange',()=>{try{const c=SND.c;if(!c)return;sndP(document.hidden?c.suspend():c.resume());}catch(e){}});}catch(e){}
 const DN=()=>DIV_NAME.slice(0,DIV_SIZE.length).map((n,i)=>i?n:L('Élite','Elite'));
 const DNS=()=>DN().map(n=>n.replace(/^Semi-Pro /,'SP'));
-const VERSION='v0.42';
+const VERSION='v0.43';
 const RAL_K=1.5,PDEC_N=33,PDEC_GAP=1,PDEC_MAX=2,CROWD_MIN=.15;
 const COACH_MAX=20,NEWS_MAX=3;
 const CREDITS={thanks:['Merci à toutes celles et ceux qui ont aidé, testé et encouragé ce projet.','Thanks to everyone who helped, tested and encouraged this project.'],special:['Sokomaa','Manda','Pyllouzard','Nikje','Dockbrown','Vaslabas','Loska','Santos','Snoop']};
 const TITLE_NEWS=[
 {t:['Remerciements','Thanks'],b:['Merci à toutes les personnes prenant le temps de tester ce projet. Remerciement spécial pour les amis qui se reconnaîtront. N’hésitez pas à me communiquer vos remarques et suggestions, et surtout, amusez-vous !','Thank you to everyone taking the time to test this project. Special thanks to the friends who will recognise themselves. Feel free to send me your remarks and suggestions, and above all, have fun!']},
-{v:VERSION,t:['Nouveautés v0.42','What\'s new in v0.42'],b:['v0.42 — Le monde vivant s’étoffe : des événements te demandent de trancher (carte « À décider » de l’Accueil, Non par défaut), des clubs font des offres pour tes joueurs, les effectifs IA varient de 12 à 14 selon leurs supporters, des carrières s’allongent ou s’arrêtent, et chaque club IA a son onglet Histoire.','v0.42 — The living world grows: some events ask you to decide (“To decide” card on the Home page, No by default), clubs bid for your players, AI squads range from 12 to 14 depending on their fans, careers get longer or end early, and every AI club has a History tab.']},
+{v:VERSION,t:['Nouveautés v0.43','What\'s new in v0.43'],b:['v0.43 — Trois emplacements de sauvegarde : jusqu’à trois carrières Manager indépendantes, chacune résumée sur l’écran titre (club, division, saison). Chaque emplacement se copie, s’efface, s’exporte ou s’importe. Ta partie en cours est dans l’emplacement 1. La Carrière Joueur arrive bientôt.','v0.43 — Three save slots: up to three independent Manager careers, each summed up on the title screen (club, division, season). Each slot can be copied, deleted, exported or imported. Your current game is in slot 1. Player Career is coming soon.']},
 ];
 const TUTO={
 squad:[['Ton effectif','Your squad'],['Tes joueurs et leurs stats. Ouvre une fiche pour voir le radar et l’historique, et dépenser les points de talent gagnés à chaque niveau.','Your players and their stats. Open a sheet to see the radar and history, and to spend the talent points earned at each level.']],
@@ -3705,9 +3715,13 @@ const TCAT=[[['Équipe','Team'],'squad lineup train pts inj acad'],[['Match','Ma
 const TX={
 't.tag':['Un hommage au Blitzball, mini-jeu de FFX, par Ravaged King','A tribute to Blitzball, the FFX mini-game, by Ravaged King'],
 't.new':['Nouvelle Partie','New Game'],'t.cont':['Continuer','Continue'],'t.opt':['Options & Règles','Options & Rules'],
-'t.cont.sub':['{club} · Saison {s} · Journée {d}/{n}','{club} · Season {s} · Matchday {d}/{n}'],
-'t.cont.end':['{club} · Saison {s} terminée','{club} · Season {s} finished'],'t.cont.fired':['{club} · Fin de carrière · Saison {s}','{club} · Career over · Season {s}'],
-'t.none':['Aucune partie sauvegardée dans ce navigateur.','No saved game in this browser.'],
+'t.cont.fired':['{club} · Fin de carrière · Saison {s}','{club} · Career over · Season {s}'],
+'t.mgr':['Carrière Manager','Manager Career'],'t.slot':['Emplacement {n}','Slot {n}'],'t.slot.none':['Vide','Empty'],
+'t.slot.sub':['{club} · {dv} · Saison {s}','{club} · {dv} · Season {s}'],'t.slot.sub0':['{club} · Saison {s}','{club} · Season {s}'],
+'t.pc':['Carrière Joueur','Player Career'],'t.pc.soon':['Bientôt disponible','Coming soon'],
+'t.m.lbl':['Actions de l’emplacement {n}','Slot {n} actions'],'t.m.copyto':['Copier vers…','Copy to…'],'t.m.repl':['L’emplacement {n} sera remplacé.','Slot {n} will be replaced.'],'t.m.cpok':['Remplacer','Replace'],'t.m.cpdone':['Copié dans l’emplacement {n}.','Copied to slot {n}.'],
+'t.m.del':['Effacer','Delete'],'t.m.delok':['Effacer : confirmer','Delete: confirm'],
+'t.full':['Sauvegarde impossible : stockage du navigateur plein.','Cannot save: browser storage is full.'],
 't.foreign':['Cette sauvegarde vient d’une autre version du jeu : elle ne peut pas être chargée.','This save comes from another version of the game: it cannot be loaded.'],
 't.old':['Cette sauvegarde date d’une version précédente du jeu (G.v 11 ou 12) : elle ne peut plus être chargée. Lance une nouvelle partie.','This save comes from an earlier version of the game (G.v 11 or 12): it can no longer be loaded. Start a new game.'],
 't.bad':['Sauvegarde illisible : elle ne peut pas être chargée.','Unreadable save: it cannot be loaded.'],
@@ -3738,8 +3752,8 @@ const TX={
 'a.terms':['Certains termes (races, gils, Sphère) sont repris de l’univers de Final Fantasy X, par hommage.','Some terms (races, gil, Sphere) are borrowed from the world of Final Fantasy X, as a tribute.'],
 'a.save':['Sauvegarde automatique dans ce navigateur : le jeu n’envoie aucune donnée de partie.','Autosaved in this browser: the game sends no game data.'],
 'a.thanks':['Remerciement spécial à {names}.','Special thanks to {names}.'],
-'x.title':['Sauvegarde','Save file'],'x.hint':['Exporte ta partie dans un fichier, ou importes-en un.','Export your game to a file, or import one.'],
-'x.exp':['Exporter','Export'],'x.imp':['Importer','Import'],
+'x.title':['Sauvegarde','Save file'],'x.hint':['Exporte ta partie dans un fichier ou copie son texte.','Export your game to a file or copy its text.'],
+'x.exp':['Exporter','Export'],'x.imp':['Importer','Import'],'x.imp.title':['Pour importer, choisis un emplacement sur l’écran titre.','To import, pick a slot on the title screen.'],
 'x.noexp':['Rien à exporter : lance une partie d’abord.','Nothing to export: start a game first.'],
 'x.ok.exp':['Sauvegarde exportée.','Save exported.'],'x.ok.imp':['Sauvegarde importée. Tu peux continuer.','Save imported. You can continue.'],
 'x.err.json':['Ce fichier n’est pas lisible : ce n’est pas un JSON valide.','This file can’t be read: it isn’t valid JSON.'],
@@ -3824,8 +3838,9 @@ const navIcon=s=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" st
 const SPN={sur:['Prudent','Cautious'],equ:['Équilibré','Balanced'],amb:['Ambitieux','Ambitious']},PR_AVG=1500;
 const ord1=r=>LANG==='en'?(r===1?'st':r===2?'nd':r===3?'rd':'th'):(r===1?'er':'e');
 const rankTxt=r=>LANG==='en'?r+ord1(r):r+ord1(r);
-function save(){if(!G||G.userId==null||!G.started)return;try{localStorage.setItem(KEY,JSON.stringify(G));}catch(e){}}
-function loadSave(){try{const s=localStorage.getItem(KEY);if(!s)return false;const g=migrateSave(JSON.parse(s));if(g){G=g;return true;}}catch(e){}return false;}
+function stor(k,v){try{localStorage.setItem(k,v);return 1;}catch(e){if(!SFAIL){SFAIL=true;toast(T('t.full'),true);}return 0;}}
+function save(){if(!G||G.userId==null||!G.started)return;stor(SKEYS[SLOT],JSON.stringify(G));}
+function loadSave(i=SLOT){try{const s=localStorage.getItem(SKEYS[i]);if(!s)return false;const g=migrateSave(JSON.parse(s));if(g){G=g;SLOT=i;return true;}}catch(e){}return false;}
 function toast(msg,bad){
 let t=document.getElementById('toast');
 if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t);}
@@ -4350,14 +4365,15 @@ return `<header class="top ${PREFS.nav==='bar'?'navbar':'navtabs'}"><div class="
 }
 const BAR_ORDER=['accueil','club','jouer','effectif','options'];
 function barHTML(){return `<nav class="bnav" aria-label="${L('Sections','Sections')}">${BAR_ORDER.map(s=>sectBtn(s,'bn'+(s==='jouer'?' play':''),true)).join('')}</nav>`;}
-function peekSave(){
-let s=null;try{s=localStorage.getItem(KEY);}catch(e){}
+function peekSave(i=SLOT){
+let s=null;try{s=localStorage.getItem(SKEYS[i]);}catch(e){}
 if(!s)return {st:'none'};
 let g;try{g=JSON.parse(s);}catch(e){return {st:'bad'};}
 if(!g||typeof g!=='object'||g.userId==null||g.v!==13){return {st:g&&typeof g==='object'&&g.userId!=null&&(g.v===11||g.v===12)?'old':'foreign'};}
 try{
 const t=g.teams[g.userId],num=(x,d)=>Number.isFinite(+x)?+x:d;
-return {st:'ok',club:String(t.name).slice(0,40),season:num(g.season,1),day:num(g.day,0),n:g.schedule.length,f:!!(g.en&&g.en.f)};
+const d=g.wd&&g.wd.d;
+return {st:'ok',club:String(t.name).slice(0,40),season:num(g.season,1),day:num(g.day,0),n:g.schedule.length,f:!!(g.en&&g.en.f),d:Number.isInteger(d)&&d>=0&&d<DIV_NAME.length?d:-1};
 }catch(e){return {st:'foreign'};}
 }
 function cleanCoachName(s){
@@ -4368,6 +4384,7 @@ function joinNames(list,lang){
 const a=(list||[]).map(String).filter(Boolean),w=(lang||LANG)==='en'?'and':'et';
 return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' '+w+' '+a[a.length-1];
 }
+const peekAll=()=>SKEYS.map((k,i)=>peekSave(i));
 function newsList(){return TITLE_NEWS.map(e=>({v:e.v,t:P(e.t),b:typeof e.b==='function'?e.b():P(e.b)})).filter(e=>e.t&&e.b).slice(0,NEWS_MAX);}
 const newsCount=(i,n)=>`${L('Actualité','News')} ${i+1} / ${n}`;
 const newsBody=e=>`<b class="tnt">${esc(e.t)}</b><p>${esc(e.b)}</p>`;
@@ -4376,20 +4393,38 @@ const list=newsList(),n=list.length;if(!n)return '';
 const i=((UI.newsI%n)+n)%n;
 return `<section class="tnews" role="region" aria-label="${L('Actualités','News')}"><div class="tnh"><button class="icbtn" data-a="tnews" data-d="-1" aria-label="${T('t.news.prev')}">◀</button><span class="tnc mono">${newsCount(i,n)}</span><button class="icbtn" data-a="tnews" data-d="1" aria-label="${T('t.news.next')}">▶</button></div><div class="tnb" aria-live="polite">${newsBody(list[i])}</div></section>`;
 }
+const slotName=n=>T('t.slot',{n});
+const divTx=d=>d<0?'':d?DIV_NAME[d]:L('Élite','Elite');
+function slotSub(sv){
+if(sv.st!=='ok')return T(sv.st==='none'?'t.slot.none':'t.'+sv.st);
+const v={club:esc(sv.club),s:esc(sv.season),dv:esc(divTx(sv.d))};
+return T(sv.f?'t.cont.fired':sv.d<0?'t.slot.sub0':'t.slot.sub',v);
+}
+function slotMenu(i,sv){
+const n=i+1,c=UI.tc,b=(a,t,x)=>`<button class="btn small${x||''}" data-a="${a}" data-s="${i}">${t}</button>`;
+if(c==='copy')return `<div class="tmenu" role="group" aria-label="${T('t.m.copyto')}">${[0,1,2].filter(j=>j!==i).map(j=>`<button class="btn small" data-a="tcpy" data-s="${i}" data-v="${j}">${slotName(j+1)} · ${slotSub(UI.saved[j])}</button>`).join('')}${b('tmclose',T('t.warn.no'))}</div>`;
+if(Array.isArray(c))return `<div class="tmenu" role="alert"><p class="hint">${T('t.m.repl',{n:c[1]+1})}</p><div class="row">${b('tcpyok',T('t.m.cpok'),' danger')}${b('tmclose',T('t.warn.no'))}</div></div>`;
+const ok=sv.st==='ok';
+return `<div class="tmenu">${ok?b('tcopy',T('t.m.copyto'))+b('texp',T('x.exp'))+b('tctxt',T('x.copy')):''}${b('timp',T('x.imp'))}${b('tpaste',T('x.paste'))}${sv.st!=='none'?b('tdel',T(c==='del'?'t.m.delok':'t.m.del'),c==='del'?' danger':''):''}</div>`;
+}
+function slotHTML(i){
+const sv=UI.saved[i],n=i+1,ok=sv.st==='ok',open=UI.tm===n,w=UI.warn===n;
+const infos=ok?T('t.warn.infos',{club:esc(sv.club),s:esc(sv.season),d:esc(Math.min(sv.day+1,sv.n))}):T('t.warn.foreign');
+return `<section class="panel tslot" aria-labelledby="tsl${n}"><div class="tsh"><b id="tsl${n}">${slotName(n)}</b><button class="icbtn" data-a="tmenu" data-s="${i}" aria-expanded="${open}" aria-label="${T('t.m.lbl',{n})}">⋯</button></div>
+  <p class="hint tss">${slotSub(sv)}</p>
+  <div class="tsb">${ok?`<button class="btn primary" data-a="tload" data-s="${i}">${T('t.cont')}</button>`:''}<button class="btn${sv.st==='none'?' primary':''}" data-a="tnew" data-s="${i}">${T('t.new')}</button></div>
+  ${w?`<div class="twarn stack tight" role="alert"><p>${T('t.warn',{infos})}</p><div class="row"><button class="btn small danger" data-a="tnewok" data-s="${i}">${T('t.warn.go')}</button><button class="btn small" data-a="tnewno">${T('t.warn.no')}</button></div></div>`:''}
+  ${open?slotMenu(i,sv):''}${UI.xs===i&&(open||UI.xmsg||UI.xtxt!=null)?xmsgHTML()+xboxHTML():''}</section>`;
+}
 function titleHTML(){
-const sv=UI.saved||(UI.saved=peekSave()),ok=sv.st==='ok';
-const vals=ok?{club:esc(sv.club),s:esc(sv.season),d:esc(Math.min(sv.day+1,sv.n)),n:esc(sv.n)}:null;
-const sub=ok?(sv.f?T('t.cont.fired',vals):sv.day>=sv.n?T('t.cont.end',vals):T('t.cont.sub',vals)):'';
-const msg=sv.st==='none'?T('t.none'):sv.st==='foreign'?T('t.foreign'):sv.st==='old'?T('t.old'):sv.st==='bad'?T('t.bad'):'';
-const warn=UI.warn&&(sv.st==='ok'||sv.st==='foreign'||sv.st==='old');
-const infos=ok?T('t.warn.infos',vals):T('t.warn.foreign');
+const sv=UI.saved||(UI.saved=peekAll());
 return `<div class="wrap title">${prefBar()}<main class="tcol"><div class="thero">${LOGO}<h1>BLITZ <span>MANAGER</span></h1><p class="ttag">${T('t.tag')}</p></div>
-  <div class="tbtns"><button class="btn tb${ok?'':' primary'}" data-a="tnew">${T('t.new')}</button>
-  <button class="btn tb${ok?' primary':''}" data-a="tload"${ok?'':' aria-disabled="true" aria-describedby="tmsg"'}><span>${T('t.cont')}</span>${ok?`<small>${sub}</small>`:''}</button>
-  <button class="btn tb" data-a="topt">${T('t.opt')}</button></div>
-  ${msg?`<p class="hint tmsg" id="tmsg" role="status">${msg}</p>`:''}
-  ${warn?`<div class="panel twarn stack tight" role="alert"><p>${T('t.warn',{infos})}</p><div class="row"><button class="btn danger" data-a="tnewok">${T('t.warn.go')}</button><button class="btn" data-a="tnewno">${T('t.warn.no')}</button></div></div>`:''}
-  ${warn?'':newsHTML()}
+  <h2 class="tsht">${T('t.mgr')}</h2>
+  <div class="tslots">${sv.map((x,i)=>slotHTML(i)).join('')}</div>
+  <section class="tpc" aria-disabled="true"><b>${T('t.pc')}</b><span>${T('t.pc.soon')}</span></section>
+  <button class="btn tb" data-a="topt">${T('t.opt')}</button>
+  <input type="file" id="impfile" data-c="impfile" accept=".json,application/json" hidden>
+  ${UI.warn?'':newsHTML()}
   <footer class="tfoot"><button class="linkbtn" data-a="tlegal">${T('t.legal')}</button><span class="mono muted">${VERSION}</span></footer></main></div>`;
 }
 function optsTitleHTML(){
@@ -4445,7 +4480,7 @@ return `<div class="wrap main flowp">${prefBar()}<div class="stack"><div class="
 }
 function resetUI(){
 stopTimer();
-UI.sect='accueil';UI.tab='home';UI.last=lastDef();UI.csel=UI.cdiv=null;UI.ptab='ov';UI.live=null;UI.confirm=null;UI.sel=null;UI.msel=null;UI.resDay=null;UI.prev=null;UI.dlg=null;UI.fl={s:{},m:{}};UI.cedit=false;UI.hall={};UI.mode='season';UI.tr={opp:null,how:'live'};UI.bell=false;UI.bil=null;UI.cer=null;UI.planLast=null;LOGBOUND=false;if(UI.fs)closeFS(true);
+UI.sect='accueil';UI.tab='home';UI.last=lastDef();UI.csel=UI.cdiv=null;UI.ptab='ov';UI.live=null;UI.confirm=null;UI.sel=null;UI.msel=null;UI.resDay=null;UI.prev=null;UI.dlg=null;UI.fl={s:{},m:{}};UI.cedit=false;UI.hall={};UI.mode='season';UI.tr={opp:null,how:'live'};UI.bell=false;UI.bil=null;UI.cer=null;UI.planLast=null;UI.tm=0;UI.tc=null;LOGBOUND=false;if(UI.fs)closeFS(true);
 }
 function startNew(){
 stopTimer();G=null;
@@ -4573,8 +4608,8 @@ const pend=!!UI.xpend&&m.id==='x.warn';
 return `<div class="optnote${m.bad?' bad':''}" role="${m.bad?'alert':'status'}"><span>${T(m.id)}</span>${pend?`<span class="row"><button class="btn small danger" data-a="impok">${T('x.warn.go')}</button><button class="btn small" data-a="impno">${T('x.warn.no')}</button></span>`:''}</div>`;
 }
 function xreset(){UI.fmsg=null;UI.cmsg=null;UI.xmsg=null;UI.xpend=null;UI.xtxt=null;UI.xpaste=false;UI.xptxt='';UI.ltxt=null;UI.lconf=false;}
-function exportNow(){
-const r=G&&G.started?exportSave(G):null;
+function exportNow(r){
+r=r||(G&&G.started?exportSave(G):null);
 if(!r){toast(T('x.noexp'),true);return;}
 const ok=dlFile(r.text,r.name);toast(T(ok?'x.ok.exp':'x.err.exp'),!ok);
 }
@@ -4592,8 +4627,8 @@ fr.onload=()=>{const r=clubDefParse(String(fr.result)),u=U();if(!r.ok)return bad
 const rn=clubCheck(G,{name:r.def.name,short:u.short},u.g)==='nametaken',e=clubDefApply(G,u,r.def);UI.fmsg=e||rn?[e==='code'?'code':'',rn?'name':''].filter(Boolean):null;render();};
 fr.readAsText(f);
 }
-function copyNow(){
-const r=G&&G.started?exportSave(G):null;
+function copyNow(r){
+r=r||(G&&G.started?exportSave(G):null);
 if(!r){toast(T('x.noexp'),true);return;}
 const fb=()=>{UI.xtxt=r.text;UI.xpaste=false;UI.xmsg=null;UI.xpend=null;render();const t=document.getElementById('xcopy');if(t){t.focus();t.select();}};
 try{
@@ -4609,9 +4644,9 @@ return '';
 function importText(text,src){
 const res=importSave(String(text));
 if(!res.ok){UI.xmsg={id:'x.err.'+res.error+(src==='text'&&(res.error==='json'||res.error==='format')?'.t':''),bad:true};UI.xpend=null;render();return;}
-const pk=peekSave();
-if((G&&G.started)||pk.st==='ok'||pk.st==='foreign'||pk.st==='old'){UI.xpend=res.G;UI.xmsg={id:'x.warn'};render();return;}
-applyImport(res.G);
+const i=UI.xs|0;
+if(peekSave(i).st!=='none'){UI.xpend=res.G;UI.xmsg={id:'x.warn'};render();return;}
+applyImport(res.G,i);
 }
 function readImport(f){
 const fr=new FileReader();
@@ -4619,10 +4654,18 @@ fr.onerror=()=>{UI.xmsg={id:'x.err.read',bad:true};UI.xpend=null;render();};
 fr.onload=()=>importText(String(fr.result),'file');
 fr.readAsText(f);
 }
-function applyImport(g){
-stopTimer();G=g;save();const st=peekSave();G=null;
-resetUI();UI.scr='title';UI.warn=false;xreset();UI.saved=st;
-render();window.scrollTo(0,0);toast(st.st==='ok'?T('x.ok.imp'):T('x.err.store'),st.st!=='ok');
+function applyImport(g,i){
+stopTimer();let k=0;try{k=stor(SKEYS[i],JSON.stringify(g));}catch(e){}G=null;
+resetUI();UI.scr='title';UI.warn=false;xreset();UI.saved=peekAll();const ok=k&&UI.saved[i].st==='ok';
+render();window.scrollTo(0,0);toast(ok?T('x.ok.imp'):T('x.err.store'),!ok);
+}
+const slotRaw=i=>{try{return localStorage.getItem(SKEYS[i]);}catch(e){return null;}};
+function slotExp(i){
+const n=DIV_SIZE.length;let r=null;try{r=exportSave(migrateSave(JSON.parse(slotRaw(i))));}catch(e){}wdMode(n);return r;
+}
+function slotCopy(i,j){
+const v=slotRaw(i);UI.tm=0;UI.tc=null;
+const k=v!=null&&stor(SKEYS[j],v);UI.saved=peekAll();render();if(k)toast(T('t.m.cpdone',{n:j+1}));
 }
 const LKEY='blitz-manager-log';
 const logEmpty=()=>({logv:LOG_V,parts:[]});
@@ -4644,7 +4687,7 @@ try{LOGC=logTrim(LOGC,Math.floor(JSON.stringify(LOGC).length/2));localStorage.se
 }
 const logCount=o=>o.parts.reduce((a,p)=>a+p.e.length,0);
 function logPartNew(){
-const u=U(),p={v:VERSION,gv:G.v,club:u.short,lv:u.level,scr:logScreen(),e:[]};
+const u=U(),p={v:VERSION,gv:G.v,club:u.short,lv:u.level,scr:logScreen(),sl:SLOT+1,e:[]};
 logLoad().parts.push(p);LOGBOUND=true;logSave();
 return LOGC.parts[LOGC.parts.length-1];
 }
@@ -4652,7 +4695,7 @@ function logCur(){
 if(!G||G.userId==null||!G.started)return null;
 const o=logLoad(),p=o.parts[o.parts.length-1];
 if(LOGBOUND&&p)return p;
-if(p&&p.v===VERSION&&p.club===U().short){
+if(p&&p.v===VERSION&&p.club===U().short&&(p.sl||1)===SLOT+1){
 let le=null;for(let i=p.e.length-1;i>=0;i--){const x=p.e[i];if(x&&x.s!=null&&(x.k==='m'||x.k==='d'||x.k==='f')){le=x;break;}}
 if(!(le&&(le.s>G.season||(le.s===G.season&&(le.d||0)>G.day+1)))){LOGBOUND=true;return p;}
 }
@@ -5293,7 +5336,7 @@ return `<div class="stack"><h2>${L('Paramètres','Settings')}</h2>
   <div class="optrow"><div><b>${L('Animations du match','Match animations')}</b><span class="hint">${rm?rmT:L('Jetons, ballon, buts et foule de la Sphère ; coupe aussi ses bulles et la Sphère de la Tactique.','Sphere tokens, ball, goals and crowd; also stops its bubbles and the Tactics Sphere.')}</span></div>${seg(yn,!rm&&PREFS.manim?'on':'off','manim').replace(/<button /g,rm?'<button disabled ':'<button ')}</div>
   <div class="optrow"><div><b>${L('Pauses décisives','Decisive pauses')}</b><span class="hint">${L('Le direct s’arrête en fin de match serré et avant la mort subite.','Live play stops late in a close match and before sudden death.')}</span></div>${seg(yn,PREFS.pdec?'on':'off','pdec')}</div>`)}
   ${og('son','Son','Sound',sndRowsHTML())}
-  ${og('data','Sauvegarde et journal','Save and log',`<div class="optrow"><div><b>${T('x.title')}</b><span class="hint">${T('x.hint')}${live?'':' '+T('x.noexp')}</span></div><div class="stack tight xbtns"><div class="row"><button class="btn" data-a="exp"${live?'':' disabled'}>${T('x.exp')}</button><button class="btn" data-a="copysave"${live?'':' disabled'}>${T('x.copy')}</button></div><div class="row"><button class="btn" data-a="imp">${T('x.imp')}</button><button class="btn" data-a="pastesave" aria-expanded="${UI.xpaste}">${T('x.paste')}</button></div><input type="file" id="impfile" data-c="impfile" accept=".json,application/json" hidden></div></div>
+  ${og('data','Sauvegarde et journal','Save and log',`<div class="optrow"><div><b>${T('x.title')}</b><span class="hint">${T('x.hint')}${live?'':' '+T('x.noexp')}</span></div><div class="stack tight xbtns"><div class="row"><button class="btn" data-a="exp"${live?'':' disabled'}>${T('x.exp')}</button><button class="btn" data-a="copysave"${live?'':' disabled'}>${T('x.copy')}</button></div><span class="hint">${T('x.imp.title')}</span></div></div>
   ${xmsgHTML()}${xboxHTML()}
   ${logRowsHTML(seg)}`)}
   ${og('game','Partie','Game',`${live?`<div class="optrow"><div><b>${L('Difficulté','Difficulty')}</b><span class="hint">${difTxt()}. ${L('Choisie à la création de la partie.','Chosen when the game was created.')}</span></div><b>${P(DIF_N[difOf(G).d])}</b></div>`:''}
@@ -5326,7 +5369,7 @@ body=`<div class="grid2">${sec('Saison','Season',li([L(`${DIV_SIZE.length} divis
     ${sec('Affichage','Display',li([L('Options › Paramètres › Affichage : Fond animé (bulles derrière les blocs) et Effets glass (blocs en verre, ciel, récif). Sans effets glass, l’interface est sobre et le fond animé est coupé. Le jeu a un seul thème, le Sombre.','Options › Settings › Display: Animated background (bubbles behind the panels) and Glass effects (glass panels, sky, reef). Without glass effects the interface is plain and the animated background is off. The game has a single theme, Dark.')]))}
     ${sec('Son et musique','Sound and music',li([L('Sifflets et petits jingles pendant un match en direct (coup d’envoi, buts, mi-temps, fin), et une musique de match en option, coupée à la pause. Options › Paramètres : sons, musique, volume, bouton Test. Jamais en simulation rapide.','Whistles and short jingles during a live match (kick-off, goals, half-time, full time), plus optional match music, stopped on pause. Options › Settings: sounds, music, volume, Test button. Never when simulating.')]))}
     ${sec('Journal de test','Test log',li([L('Un journal de test s’enregistre sur cet appareil, actif par défaut (Options › Paramètres) : il aide à signaler un problème ou à régler l’équilibrage. Rien n’est envoyé : tu l’exportes ou le copies toi-même. Il ne change rien au jeu.','A test log is recorded on this device, on by default (Options › Settings): it helps report a problem or tune the balance. Nothing is sent: you export or copy it yourself. It changes nothing in the game.'),L('Pour ton club : version, code du club, niveau, puis par match le score, la formation, le style, le pressing, les consignes, les remplacements, les tirs, la possession, les HP de fin et les blessures ; par journée le budget, le public, le niveau moyen, les points de talent non dépensés et le rang ; le bilan de chaque saison ; les matchs d’entraînement (adversaire, score) ; les erreurs du jeu (160 caractères, 20 par partie).','For your club: version, club code, level, then per match the score, formation, style, pressing, instructions, substitutions, shots, possession, end HP and injuries; per matchday the budget, crowd, average level, unspent talent points and rank; each season’s summary; training matches (opponent, score); game errors (160 characters, 20 per game).'),L('Ni noms de joueurs, de clubs ou d’entraîneur, ni textes libres, ni sauvegarde, ni informations sur ton navigateur : les clubs y figurent par leur code.','No player, club or coach names, no free text, no save file, no browser information: clubs appear by their code only.'),L('Taille limitée à 128 Ko : au-delà, les matchs les plus anciens partent d’abord et les bilans de saison restent. Le journal survit à « Nouvelle partie » et au changement de version (une section par partie). « Effacer » le vide, après confirmation. Si le téléchargement est bloqué, utilise Copier.','Size capped at 128 KB: beyond that the oldest matches go first and the season summaries stay. The log survives “New Game” and version changes (one section per game). “Clear” empties it, after confirmation. If downloads are blocked, use Copy.')]))}
-    ${sec('Sauvegarde','Save',li([L('La partie se sauvegarde toute seule dans ce navigateur.','The game saves itself in this browser.'),L('Options › Paramètres : Exporter télécharge un fichier, Copier la sauvegarde copie son texte. Importer lit un fichier, Coller une sauvegarde importe un texte copié. Si le téléchargement est bloqué, utilise Copier et Coller.','Options › Settings: Export downloads a file, Copy save copies its text. Import reads a file, Paste a save imports copied text. If downloads are blocked, use Copy and Paste.')]))}`;
+    ${sec('Sauvegarde','Save',li([L('La partie se sauvegarde toute seule dans ce navigateur.','The game saves itself in this browser.'),L('Trois emplacements sur l’écran titre, trois carrières indépendantes. Le bouton ⋯ d’un emplacement le copie vers un autre, l’efface, l’exporte (fichier ou texte copié) ou y importe un fichier ou un texte collé. Si le téléchargement est bloqué, utilise Copier et Coller.','Three slots on the title screen, three independent careers. A slot’s ⋯ button copies it to another slot, deletes it, exports it (file or copied text) or imports a file or pasted text into it. If downloads are blocked, use Copy and Paste.'),L('Options › Paramètres : Exporter et Copier la sauvegarde servent la partie en cours.','Options › Settings: Export and Copy save work on the current game.')]))}`;
 }else if(t==='stats'){
 const ex=YOSHI;
 const smp=(c,v,l)=>`<span><span class="st key t${c}" style="width:34px">${v}</span>${l}</span>`;
@@ -6698,13 +6741,23 @@ case 'jgrid':UI.jg=UI.jg?0:1;render();break;
 case 'jsel':UI.js=+d.v;render();break;
 case 'jwear':if((G.cd||[]).includes('j'+d.v)){u.jw=3+ +d.v;save();render();}break;
 case 'jw':{const v=+d.v;if(v===3){const cd=G.cd||[],i=cd.includes('j'+(UI.js|0))?UI.js|0:JU.findIndex((_,k)=>cd.includes('j'+k));if(i<0)break;u.jw=3+i;}else if(v)u.jw=v;else delete u.jw;save();render();break;}
-case 'tnew':{const sv=UI.saved||(UI.saved=peekSave());if(sv.st==='ok'||sv.st==='foreign'||sv.st==='old'){UI.warn=true;render();}else startNew();break;}
-case 'tnewok':startNew();break;
+case 'tnew':{const i=+d.s|0,sv=(UI.saved||(UI.saved=peekAll()))[i];UI.tm=0;xreset();if(sv.st!=='none'){UI.warn=i+1;render();}else{SLOT=i;startNew();}break;}
+case 'tnewok':SLOT=+d.s|0;startNew();break;
 case 'tnewno':UI.warn=false;render();break;
 case 'tload':{
-if(!UI.saved||UI.saved.st!=='ok')break;
-if(!loadSave()){const pk=peekSave();UI.saved=pk.st==='ok'?{st:'foreign'}:pk;render();break;}
+const i=+d.s|0;if(!UI.saved||UI.saved[i].st!=='ok')break;
+if(!loadSave(i)){UI.saved=peekAll();if(UI.saved[i].st==='ok')UI.saved[i]={st:'foreign'};render();break;}
 resetUI();logBind();UI.scr='game';chapNews();render();window.scrollTo(0,0);break;}
+case 'tmenu':{const n=+d.s+1;UI.tm=UI.tm===n?0:n;UI.tc=null;UI.warn=false;xreset();UI.xs=n-1;render();const b=app.querySelector(`[data-a=tmenu][data-s="${n-1}"]`);if(b)b.focus();break;}
+case 'tmclose':UI.tc=null;render();break;
+case 'tcopy':UI.tc='copy';render();break;
+case 'tcpy':{const i=+d.s,j=+d.v;if(UI.saved[j].st!=='none'){UI.tc=['cpc',j];render();}else slotCopy(i,j);break;}
+case 'tcpyok':if(Array.isArray(UI.tc))slotCopy(+d.s,UI.tc[1]);break;
+case 'tdel':{const i=+d.s;if(UI.tc!=='del'){UI.tc='del';render();break;}try{localStorage.removeItem(SKEYS[i]);}catch(e){}UI.tm=0;UI.tc=null;UI.saved=peekAll();render();break;}
+case 'texp':exportNow(slotExp(+d.s));break;
+case 'tctxt':UI.xs=+d.s;copyNow(slotExp(+d.s));break;
+case 'timp':{UI.xs=+d.s;const f=document.getElementById('impfile');if(f)f.click();break;}
+case 'tpaste':{xreset();UI.xs=+d.s;UI.xpaste=true;render();const t=document.getElementById('xpaste');if(t)t.focus();break;}
 case 'topt':case 'tlegal':UI.scr='opts';UI.tab=a==='tlegal'?'about':'settings';xreset();render();window.scrollTo(0,0);break;
 case 'tnews':{
 const list=newsList(),n=list.length,r=app.querySelector('.tnews');if(!n)break;
@@ -6712,12 +6765,12 @@ UI.newsI=(((UI.newsI+(+d.d))%n)+n)%n;
 if(r){r.querySelector('.tnc').textContent=newsCount(UI.newsI,n);r.querySelector('.tnb').innerHTML=newsBody(list[UI.newsI]);}else render();
 break;}
 case 'totitle':{
-if(UI.scr==='opts'){UI.scr='title';xreset();UI.saved=peekSave();render();window.scrollTo(0,0);break;}
+if(UI.scr==='opts'){UI.scr='title';xreset();UI.saved=peekAll();render();window.scrollTo(0,0);break;}
 if(UI.live&&!UI.live.done&&UI.confirm!=='title'){UI.confirm='title';render();break;}
-G=null;resetUI();UI.scr='title';UI.warn=false;xreset();UI.saved=peekSave();render();window.scrollTo(0,0);break;}
+G=null;resetUI();UI.scr='title';UI.warn=false;xreset();UI.saved=peekAll();render();window.scrollTo(0,0);break;}
 case 'coachok':{const i=document.getElementById('coach-draft');UI.draft.coach=cleanCoachName(i?i.value:UI.draft.coach);UI.step=2;render();window.scrollTo(0,0);break;}
 case 'back':{
-if(UI.step===0){G=null;UI.scr='title';UI.warn=false;UI.saved=peekSave();}
+if(UI.step===0){G=null;UI.scr='title';UI.warn=false;UI.saved=peekAll();}
 else{if(UI.step===3&&UI.draft.mode==='cre'){UI.draft.cs=clubSwap(G,UI.draft.cs);G.userId=null;}UI.prev=null;UI.step--;xreset();}
 render();window.scrollTo(0,0);break;}
 case 'sheet':UI.dlg={k:'sheet',i:+d.i,t:UI.prev};renderDlg();break;
@@ -6745,12 +6798,10 @@ case 'logclearno':UI.lconf=false;render();{const b=app.querySelector('[data-a=lo
 case 'logclearok':logClear();break;
 case 'lsel':{const t=document.getElementById('lcopy');if(t){t.focus();t.select();try{if(document.execCommand('copy'))toast(T('l.ok.copy'));}catch(e){}}break;}
 case 'lclose':UI.ltxt=null;render();break;
-case 'pastesave':{xreset();UI.xpaste=true;render();const t=document.getElementById('xpaste');if(t)t.focus();break;}
 case 'xsel':{const t=document.getElementById('xcopy');if(t){t.focus();t.select();try{if(document.execCommand('copy'))toast(T('x.ok.copy'));}catch(e){}}break;}
 case 'xclose':xreset();render();break;
 case 'xpgo':{const t=document.getElementById('xpaste');if(t)UI.xptxt=t.value;importText(UI.xptxt,'text');break;}
-case 'imp':{const f=document.getElementById('impfile');if(f)f.click();break;}
-case 'impok':{const g=UI.xpend;if(g)applyImport(g);break;}
+case 'impok':{const g=UI.xpend;if(g)applyImport(g,UI.xs|0);break;}
 case 'impno':xreset();render();break;
 case 'sort':{
 const m=d.w==='m',cur=m?UI.msort:UI.sort;
@@ -6998,7 +7049,7 @@ case 'ccol':{if(/^#[0-9a-fA-F]{6}$/.test(el.value)){setCrest(u,el.dataset.k,'c',
 }
 });
 loadPrefs();
-UI.saved=peekSave();
+UI.saved=peekAll();
 render();
 // ==DEV START==
 try{if(parent!==window&&parent.__BM_ATELIER__===true){const K={FIT_SPEC:[()=>FIT_SPEC,v=>FIT_SPEC=v],FIT_LINE:[()=>FIT_LINE,v=>FIT_LINE=v],FIT_SEC:[()=>FIT_SEC,v=>FIT_SEC=v],FIT_OFF:[()=>FIT_OFF,v=>FIT_OFF=v],FIT_GK:[()=>FIT_GK,v=>FIT_GK=v],GK_K:[()=>GK_K,v=>GK_K=v],NAT_PREF:[()=>NAT_PREF,v=>NAT_PREF=v],TRAIT_MALUS_P:[()=>TRAIT_MALUS_P,v=>TRAIT_MALUS_P=v],HALF_K_A:[()=>HALF_K_A,v=>HALF_K_A=v],HALF_K_D:[()=>HALF_K_D,v=>HALF_K_D=v],GK_S:[()=>GK_S,v=>GK_S=v],HOME_K:[()=>HOME_K,v=>HOME_K=v],HALF_OFF:[()=>HALF_OFF,v=>HALF_OFF=v],HALF_REST:[()=>HALF_REST,v=>HALF_REST=v],HALF_COST:[()=>HALF_COST,v=>HALF_COST=v],HALF_POWER:[()=>HALF_POWER,v=>HALF_POWER=v],UNIQ_P:[()=>UNIQ_P,v=>UNIQ_P=v],UNIQ_FORCE:[()=>UNIQ_FORCE,v=>UNIQ_FORCE=v],CT_MAX:[()=>CT_MAX,v=>CT_MAX=v],CT_DEF:[()=>CT_DEF,v=>CT_DEF=v],CT_RECRUIT:[()=>CT_RECRUIT,v=>CT_RECRUIT=v],CT_WIN:[()=>CT_WIN,v=>CT_WIN=v],CT_CAP_UP:[()=>CT_CAP_UP,v=>CT_CAP_UP=v],CT_CAP_DN:[()=>CT_CAP_DN,v=>CT_CAP_DN=v],CT_TACIT:[()=>CT_TACIT,v=>CT_TACIT=v],CT_FEE:[()=>CT_FEE,v=>CT_FEE=v],FREE_MAX:[()=>FREE_MAX,v=>FREE_MAX=v],AI_KEEP:[()=>AI_KEEP,v=>AI_KEEP=v],MERC_N:[()=>MERC_N,v=>MERC_N=v],MERC_PRICE:[()=>MERC_PRICE,v=>MERC_PRICE=v],DIV_ON:[()=>DIV_ON,v=>DIV_ON=v],DIV_START:[()=>DIV_START,v=>DIV_START=v],DIV_PULL:[()=>DIV_PULL,v=>DIV_PULL=v],DIV_SIZE:[()=>DIV_SIZE,v=>DIV_SIZE=v],DIV_LV:[()=>DIV_LV,v=>DIV_LV=v],DIV_REV:[()=>DIV_REV,v=>DIV_REV=v],DIV_MOVE:[()=>DIV_MOVE,v=>DIV_MOVE=v],DIV_SPREAD:[()=>DIV_SPREAD,v=>DIV_SPREAD=v],IA_ON:[()=>IA_ON,v=>IA_ON=v],REC_ON:[()=>REC_ON,v=>REC_ON=v],AIR_K:[()=>AIR_K,v=>AIR_K=v],AIR_LV:[()=>AIR_LV,v=>AIR_LV=v],AIT_N:[()=>AIT_N,v=>AIT_N=v],AIT_XP:[()=>AIT_XP,v=>AIT_XP=v],AIS_KEEP:[()=>AIS_KEEP,v=>AIS_KEEP=v],MERC_MID_N:[()=>MERC_MID_N,v=>MERC_MID_N=v],MERC_MID_PRICE:[()=>MERC_MID_PRICE,v=>MERC_MID_PRICE=v],OFR_MULT:[()=>OFR_MULT,v=>OFR_MULT=v],OFR_MAX:[()=>OFR_MAX,v=>OFR_MAX=v],OFR_PROT:[()=>OFR_PROT,v=>OFR_PROT=v],OFR_DROP:[()=>OFR_DROP,v=>OFR_DROP=v],AGT_PCT:[()=>AGT_PCT,v=>AGT_PCT=v],OWN_ON:[()=>OWN_ON,v=>OWN_ON=v],OWN_FIRE:[()=>OWN_FIRE,v=>OWN_FIRE=v],OWN_START:[()=>OWN_START,v=>OWN_START=v],OWN_WARN:[()=>OWN_WARN,v=>OWN_WARN=v],OWN_OK:[()=>OWN_OK,v=>OWN_OK=v],OWN_SURSIS:[()=>OWN_SURSIS,v=>OWN_SURSIS=v],OWN_RESET:[()=>OWN_RESET,v=>OWN_RESET=v],OWN_D:[()=>OWN_D,v=>OWN_D=v],OWN_BUD:[()=>OWN_BUD,v=>OWN_BUD=v],OWN_H:[()=>OWN_H,v=>OWN_H=v],REP_ON:[()=>REP_ON,v=>REP_ON=v],REP_BASE:[()=>REP_BASE,v=>REP_BASE=v],REP_K:[()=>REP_K,v=>REP_K=v]};
