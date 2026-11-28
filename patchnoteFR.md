@@ -8,6 +8,24 @@ English version: [patchnoteEN.md](patchnoteEN.md)
 
 ---
 
+## v0.43 - Trois emplacements de sauvegarde
+
+### Gameplay
+- Jusqu'à trois carrières Manager indépendantes, chacune dans son emplacement : jouer dans l'une ne change rien aux deux autres.
+- Ta partie en cours est reprise telle quelle dans l'emplacement 1.
+
+### Interface
+- Nouvel écran titre : les trois emplacements côte à côte sur ordinateur, l'un sous l'autre sur téléphone, chacun résumé (club, division, saison) avec son bouton Continuer ou Nouvelle Partie.
+- Menu par emplacement : copier vers un autre emplacement, exporter, copier ou coller la sauvegarde, importer, effacer ; une confirmation est demandée avant d'écraser un emplacement plein.
+- L'import d'une sauvegarde se fait désormais depuis l'écran titre, en choisissant l'emplacement ; Options › Données garde l'export de la partie en cours.
+- Bloc « Carrière Joueur » grisé : bientôt disponible.
+
+### Technique
+- Message si le navigateur ne peut plus enregistrer (stockage plein), au lieu d'un échec silencieux.
+- Fichier un peu plus lourd : 811 Ko au lieu de 806 Ko.
+
+---
+
 ## v0.42 - Monde vivant, deuxième partie
 
 ### Gameplay
