@@ -8,6 +8,28 @@ Version française : [patchnoteFR.md](patchnoteFR.md)
 
 ---
 
+## v0.44 - Match control
+
+### Gameplay
+- Three match control modes: Automatic (the engine plays everything, as before), Assisted (the game advises, you confirm) and Manual (you choose).
+- In Assisted and Manual, the live match stops at each phase where your club attacks or defends. In attack, your carrier can Dribble, Pass, Shoot or Hold; in defence, your defender can Tackle, Intercept or Cover.
+- Each choice shows its estimated chance of success; in Assisted, the advised choice is preselected and one tap confirms it.
+- Opposing clubs, quick simulation, training and the Challenge stay in Automatic.
+
+### Interface
+- Set the mode in Options ("Match control" row) or during the match, with three buttons under the live controls.
+- Decision panel under the live controls; "Skip to the end" during a choice plays the advice, then finishes the match.
+- The duel log and the feed show an uncommitted tackle and a club holding the ball; the Game rules describe match control.
+
+### Technical
+- Content security policy added to the file: it can load no outside resource and send nothing.
+- Slightly heavier file: 817 KB instead of 811 KB.
+
+### Fixes
+- An import that could be read but not saved by the browser is no longer announced as successful.
+
+---
+
 ## v0.43 - Three save slots
 
 ### Gameplay
