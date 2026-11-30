@@ -8,6 +8,28 @@ English version: [patchnoteEN.md](patchnoteEN.md)
 
 ---
 
+## v0.44 - Contrôle du match
+
+### Gameplay
+- Trois modes de contrôle du match : Automatique (le moteur joue tout, comme avant), Assisté (le jeu conseille, tu valides) et Manuel (tu choisis).
+- En Assisté et en Manuel, le direct s'arrête à chaque phase où ton club attaque ou défend. En attaque, ton porteur peut Dribbler, Passer, Tirer ou Temporiser ; en défense, ton défenseur peut Tacler, Intercepter ou Couvrir.
+- Chaque choix affiche sa chance de réussite estimée ; en Assisté, le choix conseillé est présélectionné et un appui suffit pour le valider.
+- Les clubs adverses, la simulation rapide, l'entraînement et le Défi restent en Automatique.
+
+### Interface
+- Le mode se règle dans Options (ligne « Contrôle du match ») ou directement pendant le match, avec trois boutons sous les commandes du direct.
+- Panneau de décision sous les commandes du direct ; « Aller à la fin » pendant un choix joue le conseil, puis termine le match.
+- Le journal des duels et le fil signalent un tacle non engagé et un club qui temporise ; les Règles du jeu décrivent le contrôle du match.
+
+### Technique
+- Politique de sécurité du contenu ajoutée au fichier : il ne peut charger aucune ressource extérieure ni rien envoyer.
+- Fichier un peu plus lourd : 817 Ko au lieu de 811 Ko.
+
+### Correctifs
+- Un import qui a pu être lu mais pas enregistré par le navigateur ne s'annonce plus comme réussi.
+
+---
+
 ## v0.43 - Trois emplacements de sauvegarde
 
 ### Gameplay
