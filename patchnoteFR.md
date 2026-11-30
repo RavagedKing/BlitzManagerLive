@@ -8,6 +8,28 @@ English version: [patchnoteEN.md](patchnoteEN.md)
 
 ---
 
+## v0.45 - Match interactif, deuxième étape
+
+### Gameplay
+- En Assisté et en Manuel, le direct s'arrête aussi après chaque passe réussie de ton club : ton receveur peut Passer (deux passes au plus), Tirer ou Temporiser.
+- Face à un tir adverse, ton gardien peut plonger à gauche, rester au centre ou plonger à droite ; le côté du tir dépend du couloir du tireur, et le bon côté aide l'arrêt.
+- Consignes pendant le match : un schéma de passes (Équilibré, Vers l'attaque, Jeu court) et jusqu'à deux marquages individuels. Le marqueur ne joue que contre son joueur et perd 3 HP par phase.
+- À la mi-temps et à la phase 27, le jeu propose de remplacer un titulaire à bout de forces par un remplaçant aussi efficace à son poste ; tu valides ou tu refuses.
+- Chaque nouveau choix affiche sa chance estimée ; en Assisté, le conseil est présélectionné.
+- Les clubs adverses, la simulation rapide, l'entraînement et le Défi restent en Automatique ; en Automatique, les consignes n'ont aucun effet.
+
+### Interface
+- Panneau de décision étendu au receveur et au gardien.
+- Bouton « Consignes » sous le panneau de décision, replié par défaut à chaque match.
+- Panneau « Remplacements conseillés » avec Valider et Refuser ; le remplacement au choix reste possible.
+- Les Règles du jeu décrivent le match interactif.
+
+### Technique
+- Fichier un peu plus lourd : 825 Ko au lieu de 817 Ko.
+
+### Correctifs
+- En Assisté, le focus se place bien sur le choix conseillé, aussi pour les choix du porteur et du défenseur.
+
 ## v0.44 - Contrôle du match
 
 ### Gameplay
