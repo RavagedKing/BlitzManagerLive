@@ -1422,6 +1422,8 @@ th,td,h3,.ph button,.cgroup h4,.mh,.cmp .lab,.rtag,.legend,.bellmenu,.bcnt,.tag,
 /* v0.40 · NAR-17 T1 : panneau Rivalités du Club (nom tronqué, étiquette Rival, score, barre) */
 .sb.rvr{grid-template-columns:minmax(0,1fr) 64px minmax(48px,30%)}.rvr>span{display:flex;gap:6px;align-items:center;min-width:0;color:var(--ink)}.rvr>span i{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-style:normal}.rvr .tag{flex:none}
 #dpan:empty{display:none}
+/* v0.45 · L6 T2 : consignes du direct (marquage) et remplacements conseillés */
+.mkr{gap:6px}.mkr>span{min-width:0;overflow-wrap:anywhere}.mkr select{flex:1 1 110px;padding:6px 8px;font-size:13px}#srpan,#lvcons{padding-top:8px;border-top:1px solid var(--line)}
 </style>
 
 
@@ -2478,14 +2480,21 @@ return{poss:{h,a:n?100-h:0},poss6:{h:h6,a:w.length?100-h6:0},players:M[sd].lu.ma
 const clk=n=>{const s=Math.round(n*600/36);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');};
 let GK_K=1.0135,GK_S=.0016,LONE_FW=1.04,HOME_K=1.01,XP_USER_K=2.1,DEFI_HOME=0;
 let MERCY=7;
-const DEC_PA=.95,DEC_TI=.95,DEC_IC=.4,DEC_CV=.15,DEC_RT=.3,DEC_O=['dr','pa','ti','tp'],DEC_D=['tk','ic','cv'];
+const DEC_PA=.95,DEC_TI=.95,DEC_IC=.4,DEC_CV=.15,DEC_RT=.3,DEC_O=['dr','pa','ti','tp'],DEC_D=['tk','ic','cv'],DEC_G=['gl','gc','gr'],DEC_O2=['pa','ti','tp'],DEC_GB=.3,DEC_GM=.1,DEC_GF=.5,MK_N=2,MK_HP=3,SP_K=['eq','av','co'],SP_AV=1.5,SP_CO=4,SUB_HP=.25,SUB_EF=3;
 function phase(M,ch,cd){return phaseRun(M,phaseOpen(M),ch,cd);}
 const decNeed=(M,X)=>!X||!M.ctl?null:M.ctl===X.sd?'o':M.ctl===X.dsd?'d':null;
-function decEst(M,X,k){
-const {car,dfd,pT,attM,defM}=X,r=(a,b)=>clamp(a/(a+b),.05,.95),ps=stv(car,'ps')*attM,ti=stv(car,'ti')*attM,iv=stv(dfd,'in')*defM;
+function decEst(M,X,k,s){
+const {car,dfd,pT,attM,defM,Dn}=X,r=(a,b)=>clamp(a/(a+b),.05,.95);
+if(s){
+if(s.k==='o2'){const iv=avg(Dn.map(o=>stv(o,'in')))*defM,e={};if(s.n<2)e.pa=1-r(iv,stv(s.h,'ps')*attM*1.3);e.ti=1-r(iv,stv(s.h,'ti')*attM*1.25);e.tp=.95;return e;}
+const v=stv(s.gk,'ar')*M.gk,P=gkP(s.h),f=j=>P.reduce((a,p,t)=>a+p*r(v*(t===j?1+DEC_GB:1-DEC_GM),s.power),0);
+return{gl:f(0),gc:r(v,s.power),gr:f(2)};
+}
+const ps=stv(car,'ps')*attM,ti=stv(car,'ti')*attM,iv=stv(dfd,'in')*defM;
 return k==='o'?{dr:1-pT,pa:1-r(iv,ps*DEC_PA*1.3),ti:1-r(iv,ti*DEC_TI*1.25),tp:1-pT}:{tk:pT,ic:r(iv*(1+DEC_IC),ps*1.3),cv:r(iv*(1+DEC_CV),ti*1.25)};
 }
-function decRec(M,X,k){
+function decRec(M,X,k,s){
+if(s)return s.k==='o2'?s.h.s==='FW'||s.n>=2?'ti':'pa':s.h.y?s.h.y<0?'gr':'gl':'gc';
 const fw=X.car.s==='FW';
 if(k==='o')return (X.sd==='h'?M.hs-M.as:M.as-M.hs)>0&&M.n>=27?'tp':X.pT>DEC_RT?(fw?'ti':'pa'):'dr';
 return X.pT>=DEC_RT?'tk':fw?'cv':'ic';
@@ -2504,21 +2513,23 @@ M.last=hb;
 const A=idx(at,M.n),D=idx(df,M.n),Dn=D.filter(o=>o.s!=='GK');
 const attM=STYLE[at.style].att*(counter?1.1:1),defM=STYLE[df.style].def*(1+.04*df.press);
 const kA=1+.25*at.press,kD=1+.25*df.press,touched=new Set();
+const u=M.ctl||null,mk=u===dsd&&df.mk||{},mv=Object.values(mk),pk=(o,w)=>{const d=wpick(Dn,x=>mv.some(v=>v==x.i)?0:w(x));return Dn.find(x=>x.i==mk[o.i])||d;};
 const cost=(o,n,k)=>{o.p.hp=Math.max(0,o.p.hp-n*k);touched.add(o.p);};
 const ev={sd,t:clk(M.n+1),type:'turn',txt:'',goal:false,si:-1,ci:-1,duels:[]};
 const attSty=attM,defSty=STYLE[df.style].def,defPr=1+.04*df.press;
 const dw=o=>({DF:2,MF:1.5,FW:.5}[o.s]);
 const car=wpick(A.filter(o=>o.s!=='GK'),o=>({MF:2,FW:1.4,DF:1}[o.s])*Math.pow(stv(o,'vt')/50,2));
 ev.ci=car.i;cost(car,14,kA);
-const dfd=wpick(Dn,o=>dw(o)*Math.pow(stv(o,'at')/50,1.5));
+const dfd=pk(car,o=>dw(o)*Math.pow(stv(o,'at')/50,1.5));
 const atkP=stv(dfd,'at')*defM+.3*stv(dfd,'vt'),resi=stv(car,'ph')+.3*stv(car,'vt')*attM;
 const pT=clamp(.28*Math.pow(atkP/resi,1.5),.08,.55),dT=duelOf('tackle',dsd,dfd,'at',atkP,sd,car,'ph',resi,pT,duelF('a',dfd,'at',defSty,defPr),duelF('b',car,'ph',0,0),null);
 ev.duels.push(dT);
-return {Hs,As,Lh,La,hb,at,df,sd,dsd,A,D,Dn,attM,defM,kA,kD,touched,cost,ev,attSty,defSty,defPr,dw,car,dfd,pT,dT};
+return {Hs,As,Lh,La,hb,at,df,sd,dsd,A,D,Dn,attM,defM,kA,kD,touched,cost,ev,attSty,defSty,defPr,dw,car,dfd,pT,dT,u,pk};
 }
-function phaseRun(M,X,ch,cd){
+function phaseRun(M,X,ch,cd){const g=phaseGen(M,X,ch,cd);let r;while(!(r=g.next()).done);return r.value;}
+function*phaseGen(M,X,ch,cd){
 if(!X)return null;
-const {Hs,As,Lh,La,hb,at,df,sd,dsd,A,D,Dn,attM,defM,kA,kD,touched,cost,ev,attSty,defSty,defPr,dw,car,dfd,pT,dT}=X;
+const {Hs,As,Lh,La,hb,at,df,sd,dsd,A,D,Dn,attM,defM,kA,kD,touched,cost,ev,attSty,defSty,defPr,dw,car,dfd,pT,dT,u,pk}=X,sp=u===sd&&at.sp;
 const end=(type,txt,b)=>{ev.type=type;ev.txt=txt;if(b)M.bias=b;};
 const sk=ch==='pa'||ch==='ti'||cd==='ic'||cd==='cv';
 if(sk)dT.r='skip';
@@ -2527,14 +2538,14 @@ dfd.p.m.tw++;cost(dfd,4,kD);
 end('tackle',cm('tackle',{d:nm(dfd.p),c:nm(car.p),e:fe(car.p,'','e')}),dsd);
 }else{
 if(!sk)dT.r='ko';
-let holder=car,assist=null,alive=true,passes=0;
-while(alive&&ch!=='ti'&&ch!=='tp'&&(ch==='pa'&&!passes||holder.s!=='FW'&&passes<2&&rnd()<(passes===0?.9:.55))){
-const rec=wpick(A.filter(o=>o!==holder&&o.s!=='GK'),o=>({FW:3,MF:1.5,DF:.4}[o.s]));
+let holder=car,assist=null,alive=true,passes=0,c2;
+while(alive&&ch!=='ti'&&ch!=='tp'&&c2!=='ti'&&c2!=='tp'&&(ch==='pa'&&!passes||c2==='pa'&&passes<2||holder.s!=='FW'&&passes<2&&rnd()<(passes===0?.9:.55))){
+const rec=wpick(A.filter(o=>o!==holder&&o.s!=='GK'),o=>({FW:3,MF:1.5,DF:.4}[o.s])*(sp?sp==='av'?o.s==='FW'?SP_AV:1:Math.pow(Math.max(.05,1-PASS_E*distM(holder,o)),SP_CO):1));
 cost(holder,9,kA);
 const pdf=1-PASS_E*distM(holder,rec);
 const fi=cd==='ic'&&!passes;
 let arr=stv(holder,'ps')*attM*(pdf+.2*(rnd()-.5))*(ch==='pa'&&!passes?DEC_PA:1);
-const ic=fi?dfd:wpick(Dn,dw);
+const ic=fi?dfd:pk(rec,dw);
 const a=stv(ic,'in')*defM*(.7+.6*rnd())*(fi?1+DEC_IC:1),b=arr*(.7+.6*rnd());
 const dP=duelOf('pass',sd,holder,'ps',b,dsd,ic,'in',a,null,duelF('a',holder,'ps',attSty,0,pdf),duelF('b',ic,'in',defSty,defPr),1.3,rec);
 ev.duels.push(dP);
@@ -2546,16 +2557,17 @@ alive=false;break;
 }
 if(a>b){arr*=.55;if(arr<20){dP.r='ko';holder.p.m.pf++;end('intercept',cm('weak',{h:nm(holder.p),i:nm(ic.p)}),dsd);alive=false;break;}}
 holder.p.m.pa++;{const dd=distM(holder,rec),c=pcOf(M,holder.p);c[0]+=dd;if(dd>=LP_M)c[1]++;}assist=holder;holder=rec;passes++;ev.ci=holder.i;
+if(u===sd)c2=yield{k:'o2',h:holder,n:passes};
 }
-if(alive&&ch==='tp')end('build',cm('hold',{h:nm(holder.p)}),sd);
+if(alive&&(ch==='tp'||c2==='tp'))end('build',cm('hold',{h:nm(holder.p)}),sd);
 else if(alive){
 const isFW=holder.s==='FW';
-if(isFW||ch==='ti'||rnd()<.28){
+if(isFW||ch==='ti'||c2==='ti'||rnd()<.28){
 const lg=!isFW,S=holder.p,Sn=nm(S),gk=D[0],Gn=nm(gk.p);
 cost(holder,18,kA);S.m.sh++;ev.si=holder.i;
 const sdf=1-SHOT_E*(Math.hypot(GOAL_X-holder.x,holder.y)-(GOAL_X-LX_A));
-let power=stv(holder,'ti')*attM*(.8+.4*rnd())*sdf*(ch==='ti'?DEC_TI:1);
-const ic=cd==='cv'?dfd:wpick(Dn,dw);
+const uP=rnd();let power=stv(holder,'ti')*attM*(.8+.4*uP)*sdf*(ch==='ti'?DEC_TI:1);
+const ic=cd==='cv'?dfd:pk(holder,dw);
 const a=stv(ic,'in')*defM*(.7+.6*rnd())*(cd==='cv'?1+DEC_CV:1),b=power*(.75+.5*rnd());
 const fS=duelF('a',holder,'ti',attSty,0,sdf),dS=duelOf('shot',sd,holder,'ti',b,dsd,ic,'in',a,null,fS,duelF('b',ic,'in',defSty,defPr),1.25);
 ev.duels.push(dS);
@@ -2565,7 +2577,9 @@ ic.p.m.ic++;cost(ic,3,kD);
 end('block',cm('block',{i:nm(ic.p),s:Sn,self:pron(ic.p).self}),dsd);
 }else{
 if(a>b)power*=.75;
-const arv=stv(gk,'ar')*(.7+.6*rnd());
+let gm=1;
+if(u===dsd&&power>=18){const j=DEC_G.indexOf(yield{k:'g',h:holder,gk,power});if(j===0||j===2)gm=j===gkSide(uP,holder)?1+DEC_GB:1-DEC_GM;}
+const arv=stv(gk,'ar')*(.7+.6*rnd())*gm;
 if(power<18)end('miss',cm('dry',{s:Sn}),dsd);
 else if(ev.duels.push(duelOf('save',sd,holder,'ti',power,dsd,gk,'ar',arv,null,fS,duelF('b',gk,'ar',0,0),M.gk)),power>arv*M.gk){
 ev.type='goal';ev.goal=true;S.m.g++;if(lg)pcOf(M,S)[2]++;if(assist)assist.p.m.a++;
@@ -2584,6 +2598,7 @@ end('build',cm('build',{t:at.team.short,h:nm(holder.p),pos:pron(holder.p).pos}))
 }
 }
 }
+if(u&&M[u].mk)Object.values(M[u].mk).forEach(i=>{const p=M[u].lu[i];if(p&&M[u].slots[i]!=='GK'){p.hp=Math.max(0,p.hp-MK_HP);touched.add(p);}});
 [Hs,As].forEach(s=>s.lu.forEach(p=>{if(!touched.has(p))p.hp=Math.min(maxHP(p),p.hp+1);}));
 M.n++;M.log.push(ev);M.ev=ev;
 if(M.ot){
@@ -2621,6 +2636,18 @@ if(!best)break;
 doSub(side,best.i,best.b);
 }
 }
+function subRec(side){
+const r=[],u=new Set();
+side.lu.forEach((p,i)=>{
+if(r.length>=3-side.subs||side.slots[i]==='GK'||p.hp>SUB_HP*maxHP(p))return;
+const e=b=>eff(b,side.slots[i],side.sides[i]);let bb=null;
+side.bench.forEach(b=>{if(!b.inj&&!u.has(b)&&(!bb||e(b)>e(bb)))bb=b;});
+if(bb&&e(bb)>=e(p)-SUB_EF){u.add(bb);r.push({i,b:bb,g:e(bb)-e(p)});}
+});
+return r;
+}
+const gkP=h=>{const q=(1-DEC_GF)/2;return h.y?h.y<0?[q,q,DEC_GF]:[DEC_GF,q,q]:[1/3,1/3,1/3];};
+const gkSide=(u,h)=>{const p=gkP(h),v=u*7919000%1;return v<p[0]?0:v<p[0]+p[1]?1:2;};
 function bestForm(t){
 let bf=FORM_DEFAULT,bv=-1;
 FORM_BASE.forEach(f=>{
@@ -3691,13 +3718,13 @@ try{['pointerdown','pointerup','keydown','touchend'].forEach(e=>window.addEventL
 document.addEventListener('visibilitychange',()=>{try{const c=SND.c;if(!c)return;sndP(document.hidden?c.suspend():c.resume());}catch(e){}});}catch(e){}
 const DN=()=>DIV_NAME.slice(0,DIV_SIZE.length).map((n,i)=>i?n:L('Élite','Elite'));
 const DNS=()=>DN().map(n=>n.replace(/^Semi-Pro /,'SP'));
-const VERSION='v0.44';
+const VERSION='v0.45';
 const RAL_K=1.5,PDEC_N=33,PDEC_GAP=1,PDEC_MAX=2,CROWD_MIN=.15;
 const COACH_MAX=20,NEWS_MAX=3;
 const CREDITS={thanks:['Merci à toutes celles et ceux qui ont aidé, testé et encouragé ce projet.','Thanks to everyone who helped, tested and encouraged this project.'],special:['Sokomaa','Manda','Pyllouzard','Nikje','Dockbrown','Vaslabas','Loska','Santos','Snoop']};
 const TITLE_NEWS=[
 {t:['Remerciements','Thanks'],b:['Merci à toutes les personnes prenant le temps de tester ce projet. Remerciement spécial pour les amis qui se reconnaîtront. N’hésitez pas à me communiquer vos remarques et suggestions, et surtout, amusez-vous !','Thank you to everyone taking the time to test this project. Special thanks to the friends who will recognise themselves. Feel free to send me your remarks and suggestions, and above all, have fun!']},
-{v:VERSION,t:['Nouveautés v0.44','What\'s new in v0.44'],b:['v0.44 : nouveau contrôle du match. En Assisté ou en Manuel, le direct s’arrête à chaque phase où ton club attaque ou défend : choisis l’action, avec ses chances estimées et un conseil. Le mode se règle dans Options ou pendant le match ; Automatique reste le mode par défaut.','v0.44: new match control. In Assisted or Manual, the live match stops at each phase where your club attacks or defends: pick the action, with its estimated chances and a tip. Set the mode in Options or during the match; Automatic stays the default.']}
+{v:VERSION,t:['Nouveautés v0.45','What\'s new in v0.45'],b:['v0.45 : le match interactif s’étend. En Assisté ou en Manuel, ton receveur choisit après une passe, ton gardien plonge ou reste au centre selon le tireur, tu fixes un marquage et un schéma de passes, et le jeu te propose des remplacements à valider.','v0.45: the interactive match grows. In Assisted or Manual, your receiver chooses after a pass, your keeper dives or stays central depending on the shooter, you set man-marking and a passing pattern, and the game suggests substitutions to confirm.']}
 ];
 const TUTO={
 squad:[['Ton effectif','Your squad'],['Tes joueurs et leurs stats. Ouvre une fiche pour voir le radar et l’historique, et dépenser les points de talent gagnés à chaque niveau.','Your players and their stats. Open a sheet to see the radar and history, and to spend the talent points earned at each level.']],
@@ -5381,7 +5408,7 @@ if(t==='tuto')body=`<p class="hint">${L('Les tutoriels du jeu, rangés par thèm
 else if(t==='game'){
 body=`<div class="grid2">${sec('Saison','Season',li([L(`${DIV_SIZE.length} divisions (${DN().slice().reverse().join(', ')}) ; la partie commence en ${DN()[DIV_SIZE.length>4?SP_START:D3]}. Matchs aller-retour : ${dG(D3).schedule.length} journées en D1-D3 (${DIV_SIZE[D3]} clubs), ${dG(EL).schedule.length} en ${DN()[EL]} (${DIV_SIZE[EL]} clubs).`,`${DIV_SIZE.length} divisions (${DN().slice().reverse().join(', ')}); the game starts in ${DN()[DIV_SIZE.length>4?SP_START:D3]}. Home and away: ${dG(D3).schedule.length} matchdays in D1-D3 (${DIV_SIZE[D3]} clubs), ${dG(EL).schedule.length} in ${DN()[EL]} (${DIV_SIZE[EL]} clubs).`),L(`Montées et descentes : ${DIV_MOVE[0]} club entre l’Élite et D1, ${DIV_MOVE[1]} entre D1 et D2, ${DIV_MOVE[2]} entre D2 et D3.`,`Promotion and relegation: ${DIV_MOVE[0]} club between Elite and D1, ${DIV_MOVE[1]} between D1 and D2, ${DIV_MOVE[2]} between D2 and D3.`),L(`Revenus (sponsor, billetterie, buvettes, primes, tournois) × ${[3,2,1,0].map(d=>dc(rvOf(dG(d)))).join(' / ')} de D3 à l’Élite.`,`Income (sponsor, gate, concessions, bonuses, tournaments) × ${[3,2,1,0].map(d=>dc(rvOf(dG(d)))).join(' / ')} from D3 to Elite.`),L(`Coefficient k = 14 ÷ journées (1 en Élite, ${dc(+(14/dG(D3).schedule.length).toFixed(2))} en D1-D3) : il ajuste montants, XP, entraînement et blessures.`,`Factor k = 14 ÷ matchdays (1 in Elite, ${dc(+(14/dG(D3).schedule.length).toFixed(2))} in D1-D3): it scales amounts, XP, training and injuries.`),L('Victoire 3 points ; victoire en mort subite 2 ; défaite en mort subite 1 ; défaite 0.','Win 3 points; sudden-death win 2; sudden-death loss 1; loss 0.'),L(`Prime de classement en fin de saison, avec le coefficient de la division : en D3 de ${fmt(rankPrize(dG(D3),1))} gils (champion) à ${fmt(rankPrize(dG(D3),DIV_SIZE[D3]))} (dernier) ; en Élite de ${fmt(rankPrize(dG(EL),1))} à ${fmt(rankPrize(dG(EL),DIV_SIZE[EL]))}.`,`End-of-season ranking prize, with the division coefficient: in D3 from ${fmt(rankPrize(dG(D3),1))} gil (champions) to ${fmt(rankPrize(dG(D3),DIV_SIZE[D3]))} (last); in Elite from ${fmt(rankPrize(dG(EL),1))} to ${fmt(rankPrize(dG(EL),DIV_SIZE[EL]))}.`),L(`À chaque nouvelle saison, les joueurs vieillissent d’un an. Déclin et retraite suivent le profil de progression (rapide, régulier, lent, tardif) : déclin dès ${DEC_AGE.join(' / ')} ans, retraite à ${RET_AGE.join(' / ')} ans. Sans centre de formation, un jeune remplace chaque retraité.`,`Every new season players age a year. Decline and retirement follow the progression profile (fast, steady, slow, late): decline from ${DEC_AGE.join(' / ')}, retirement at ${RET_AGE.join(' / ')}. Without a youth academy, a youngster replaces each retiree.`)]))}
     ${sec('Semi-Pro','Semi-Pro',li([L(`Parcours Semi-Pro : trois divisions de 16 clubs (Semi-Pro 3, 2 et 1) sous la D3, 30 journées chacune ; les deux premiers montent, les deux derniers descendent, Semi-Pro 3 est le plancher. Recettes et frais fixes sont réduits (× ${spv.r.map(dc).join(' / ')}) et le budget de départ est de ${spv.b.map(fmt).join(' / ')} gils. Pour monter de Semi-Pro 1 en D3, finir dans les deux premiers ne suffit pas : il faut la licence professionnelle (trésorerie ≥ ${fmt(LIC_CASH)}, confiance du propriétaire ≥ ${LIC_CONF} %, une installation au niveau 1). Sans licence, le club reste en place et le suivant du classement monte. Une fois obtenue, la licence est acquise pour toute la partie. Le Défi GAMOSIC est verrouillé en Semi-Pro.`,`Semi-Pro path: three divisions of 16 clubs (Semi-Pro 3, 2 and 1) below D3, 30 matchdays each; the top two go up, the bottom two go down, and Semi-Pro 3 is the floor. Income and fixed costs are scaled down (× ${spv.r.map(dc).join(' / ')}) and the starting budget is ${spv.b.map(fmt).join(' / ')} gils. To go from Semi-Pro 1 to D3, a top-two finish is not enough: the professional licence is required (cash ≥ ${fmt(LIC_CASH)}, owner confidence ≥ ${LIC_CONF}%, one facility at level 1). Without it the club stays put and the next club in the table goes up. Once granted, the licence is kept for the whole game. The GAMOSIC challenge is locked in Semi-Pro.`)]))}
-    ${sec('Match','Match',li([L(`Huit joueurs par équipe : un gardien et sept joueurs de champ selon la formation. Effectif d’au moins ${SQUAD_MIN} joueurs, sans plafond (${SQUAD_START.length} au départ ; maximum technique ${SQUAD_CAP}) : chaque joueur de plus coûte son salaire, banc de ${SQUAD_START.length-slotsOf(FORM_DEFAULT).length}.`,`Eight players a side: one keeper and seven outfield players depending on the formation. Squad of at least ${SQUAD_MIN} players, no limit (${SQUAD_START.length} at the start; technical maximum ${SQUAD_CAP}): every extra player costs a wage, a bench of ${SQUAD_START.length-slotsOf(FORM_DEFAULT).length}.`),L('Deux périodes de cinq minutes (36 phases). En cas d’égalité : mort subite (12 phases au plus), puis départage.','Two five-minute halves (36 phases). If level: sudden death (12 phases at most), then a tiebreak.'),L('Chaque phase : possession, portée du ballon (AT contre PH), jusqu’à deux passes (PS contre IN), tir (TI contre IN) puis arrêt (AR).','Each phase: possession, carrying the ball (AT vs PH), up to two passes (PS vs IN), a shot (TI vs IN), then a save (AR).'),L('Trois remplacements par match, à la mi-temps ou en direct.','Three substitutions per match, at half-time or live.'),...(MERCY>0?[L(`Écart de ${MERCY} buts : en temps réglementaire, le match s’arrête dès que l’écart atteint ${MERCY} buts. Le score est conservé et la victoire vaut 3 points ; ni mort subite ni départage.`,`${MERCY}-goal gap: in regulation time the match stops as soon as the gap reaches ${MERCY} goals. The score stands and the win is worth 3 points; no sudden death or tiebreak.`)]:[]),...(HOME_K>1?[L(`À domicile, toutes les stats de l’équipe valent ×${String(HOME_K).replace('.',',')} en duel, en plus de l’avantage de possession${DEFI_HOME?'':' (sauf en Défi)'}.`,`At home, all of the team’s stats are ×${HOME_K} in duels, on top of the possession edge${DEFI_HOME?'':' (not in Challenges)'}.`)]:[]),...(LONE_FW>1?[L(`Un attaquant seul en pointe reçoit +${Math.round((LONE_FW-1)*100)} % sur toutes ses caractéristiques.`,`A lone forward gets +${Math.round((LONE_FW-1)*100)}% on all of their stats.`)]:[]),L('Trois consignes, données en pause à tout moment du match, mi-temps comprise : Souffler, Verrouiller, Pousser. Une réserve de 3 blocs de 6 phases par match à répartir entre elles (1 à 3 blocs par consigne, dans la limite de la fin du match). Souffler est instantané ; Verrouiller et Pousser durent leurs blocs, une seule à la fois : en changer fait perdre les phases restantes. Impossible en mort subite. Souffler rend des HP à tous les titulaires ; Verrouiller renforce la défense ('+pctTxt(HALF_K_D)+') ; Pousser renforce l’attaque ('+pctTxt(HALF_K_A)+')'+(HALF_OFF>0?', et affaiblit les deux autres lignes':'')+' ; les joueurs de la ligne visée perdent des HP. L’adversaire en donne aussi.'+(HALF_POWER>0?'':' Leurs effets sont provisoirement désactivés, le temps du rééquilibrage.'),'Three instructions, given while paused at any point in the match, half-time included: Catch breath, Lock down, Push forward. A reserve of 3 blocks of 6 phases per match to spend on them (1 to 3 blocks per instruction, within what is left of the match). Catch breath is instant; Lock down and Push forward last for their blocks, one at a time: switching loses the remaining phases. Not possible in sudden death. Catch breath gives all starters HP back; Lock down boosts defence ('+pctTxt(HALF_K_D)+'); Push forward boosts attack ('+pctTxt(HALF_K_A)+')'+(HALF_OFF>0?', and weakens the other two lines':'')+'; the players of the targeted line lose HP. The opponent gives instructions too.'+(HALF_POWER>0?'':' Their effects are temporarily switched off until the game is rebalanced.')),L('Avant le coup d’envoi, « Tactique rapide » règle le style, le pressing et la formation ; le détail est dans Effectif › Tactique. Changer de formation refait les huit de départ en automatique.','Before kick-off, “Quick tactics” sets style, pressing and formation; details are in Squad › Tactics. Changing formation resets the starting eight to automatic.'),L('Contrôle du match (Options ou direct) : Automatique, le moteur joue tout ; Assisté, le jeu conseille et tu valides ; Manuel, tu choisis. À chaque phase, ton porteur dribble, passe, tire ou temporise ; ton défenseur tacle, intercepte ou couvre. Chaque choix affiche sa chance estimée de réussite. Simulation rapide, entraînement et Défis restent en Automatique.','Match control (Options or live): Automatic, the engine plays everything; Assisted, the game advises and you confirm; Manual, you choose. Each phase, your carrier dribbles, passes, shoots or holds; your defender tackles, intercepts or covers. Each choice shows its estimated chance of success. Quick sim, training and Challenges stay Automatic.')]))}
+    ${sec('Match','Match',li([L(`Huit joueurs par équipe : un gardien et sept joueurs de champ selon la formation. Effectif d’au moins ${SQUAD_MIN} joueurs, sans plafond (${SQUAD_START.length} au départ ; maximum technique ${SQUAD_CAP}) : chaque joueur de plus coûte son salaire, banc de ${SQUAD_START.length-slotsOf(FORM_DEFAULT).length}.`,`Eight players a side: one keeper and seven outfield players depending on the formation. Squad of at least ${SQUAD_MIN} players, no limit (${SQUAD_START.length} at the start; technical maximum ${SQUAD_CAP}): every extra player costs a wage, a bench of ${SQUAD_START.length-slotsOf(FORM_DEFAULT).length}.`),L('Deux périodes de cinq minutes (36 phases). En cas d’égalité : mort subite (12 phases au plus), puis départage.','Two five-minute halves (36 phases). If level: sudden death (12 phases at most), then a tiebreak.'),L('Chaque phase : possession, portée du ballon (AT contre PH), jusqu’à deux passes (PS contre IN), tir (TI contre IN) puis arrêt (AR).','Each phase: possession, carrying the ball (AT vs PH), up to two passes (PS vs IN), a shot (TI vs IN), then a save (AR).'),L('Trois remplacements par match, à la mi-temps ou en direct.','Three substitutions per match, at half-time or live.'),...(MERCY>0?[L(`Écart de ${MERCY} buts : en temps réglementaire, le match s’arrête dès que l’écart atteint ${MERCY} buts. Le score est conservé et la victoire vaut 3 points ; ni mort subite ni départage.`,`${MERCY}-goal gap: in regulation time the match stops as soon as the gap reaches ${MERCY} goals. The score stands and the win is worth 3 points; no sudden death or tiebreak.`)]:[]),...(HOME_K>1?[L(`À domicile, toutes les stats de l’équipe valent ×${String(HOME_K).replace('.',',')} en duel, en plus de l’avantage de possession${DEFI_HOME?'':' (sauf en Défi)'}.`,`At home, all of the team’s stats are ×${HOME_K} in duels, on top of the possession edge${DEFI_HOME?'':' (not in Challenges)'}.`)]:[]),...(LONE_FW>1?[L(`Un attaquant seul en pointe reçoit +${Math.round((LONE_FW-1)*100)} % sur toutes ses caractéristiques.`,`A lone forward gets +${Math.round((LONE_FW-1)*100)}% on all of their stats.`)]:[]),L('Trois consignes, données en pause à tout moment du match, mi-temps comprise : Souffler, Verrouiller, Pousser. Une réserve de 3 blocs de 6 phases par match à répartir entre elles (1 à 3 blocs par consigne, dans la limite de la fin du match). Souffler est instantané ; Verrouiller et Pousser durent leurs blocs, une seule à la fois : en changer fait perdre les phases restantes. Impossible en mort subite. Souffler rend des HP à tous les titulaires ; Verrouiller renforce la défense ('+pctTxt(HALF_K_D)+') ; Pousser renforce l’attaque ('+pctTxt(HALF_K_A)+')'+(HALF_OFF>0?', et affaiblit les deux autres lignes':'')+' ; les joueurs de la ligne visée perdent des HP. L’adversaire en donne aussi.'+(HALF_POWER>0?'':' Leurs effets sont provisoirement désactivés, le temps du rééquilibrage.'),'Three instructions, given while paused at any point in the match, half-time included: Catch breath, Lock down, Push forward. A reserve of 3 blocks of 6 phases per match to spend on them (1 to 3 blocks per instruction, within what is left of the match). Catch breath is instant; Lock down and Push forward last for their blocks, one at a time: switching loses the remaining phases. Not possible in sudden death. Catch breath gives all starters HP back; Lock down boosts defence ('+pctTxt(HALF_K_D)+'); Push forward boosts attack ('+pctTxt(HALF_K_A)+')'+(HALF_OFF>0?', and weakens the other two lines':'')+'; the players of the targeted line lose HP. The opponent gives instructions too.'+(HALF_POWER>0?'':' Their effects are temporarily switched off until the game is rebalanced.')),L('Avant le coup d’envoi, « Tactique rapide » règle le style, le pressing et la formation ; le détail est dans Effectif › Tactique. Changer de formation refait les huit de départ en automatique.','Before kick-off, “Quick tactics” sets style, pressing and formation; details are in Squad › Tactics. Changing formation resets the starting eight to automatic.'),L('Contrôle du match (Options ou direct) : Automatique, le moteur joue tout ; Assisté, le jeu conseille et tu valides ; Manuel, tu choisis. À chaque phase, ton porteur dribble, passe, tire ou temporise ; ton défenseur tacle, intercepte ou couvre. Chaque choix affiche sa chance estimée de réussite. Simulation rapide, entraînement et Défis restent en Automatique.','Match control (Options or live): Automatic, the engine plays everything; Assisted, the game advises and you confirm; Manual, you choose. Each phase, your carrier dribbles, passes, shoots or holds; your defender tackles, intercepts or covers. Each choice shows its estimated chance of success. Quick sim, training and Challenges stay Automatic.'),L('Match interactif : après une passe, ton receveur passe, tire ou temporise ; face à un tir, ton gardien plonge ou reste au centre, et le côté du tir dépend du couloir du tireur. Le marquage et le schéma de passes se règlent dans le direct ; à la mi-temps et à la phase 27, le jeu propose des remplacements à valider.','Interactive match: after a pass, your receiver passes, shoots or holds; facing a shot, your keeper dives or stays central, and the shot’s side depends on the shooter’s lane. Set man-marking and the passing pattern live; at half-time and at phase 27, the game suggests substitutions to confirm.')]))}
     ${sec('En direct','Live',li([L(`Sphère : chaque club a sa forme de jeton. Le contour montre les HP : trait plein au-dessus de ${pp(HP_TIRED)}, tirets jusqu’à ${pp(HP_WARN+.01)}, pointillé à ${pp(HP_WARN)} et moins.`,`Sphere: each club has its own marker shape. The outline shows HP: solid line above ${pp(HP_TIRED)}, dashes down to ${pp(HP_WARN+.01)}, dots at ${pp(HP_WARN)} and below.`),L('En direct, chaque phase du fil se déplie pour montrer ses duels : stats comparées, probabilité du tacle, facteurs (style, pressing, poste, trait, HP). Vert : favorable à ton équipe ; rouge : défavorable ; ✓ ou ✗ : l’action de celui qui la tente réussit ou non.','Live, every feed phase unfolds to show its duels: compared stats, tackle probability, factors (style, pressing, position, trait, HP). Green: good for your team; red: bad for it; ✓ or ✗: the action succeeds or fails for the player attempting it.'),L(`Infos de match : possession cumulée et sur les 6 dernières phases ; la jauge de HP de tes joueurs passe de en forme à fatigué (${pp(HP_TIRED)} des HP ou moins), très fatigué (${pp(HP_WARN)} ou moins) puis épuisé (moins de ${HP_LOW} HP) ; un bandeau et le fil signalent chaque joueur qui passe épuisé.`,`Match info: total possession and possession over the last 6 phases; your players’ HP gauge goes from fresh to tired (${pp(HP_TIRED)} of HP or less), very tired (${pp(HP_WARN)} or less) then spent (under ${HP_LOW} HP); a banner and the feed flag every player who becomes spent.`),L('La Sphère est ronde : le club qui reçoit joue vers la droite, le visiteur vers la gauche. Une consigne de ligne colore la ligne visée (bande hachurée et symbole) tant qu’elle dure ; Souffler entoure brièvement tous les titulaires d’un halo. Les distances comptent dans les duels : plus une passe ou un tir est long, moins il réussit.','The Sphere is round: the home club attacks to the right, the visitor to the left. A line instruction marks the targeted line (hatched band and symbol) while it lasts; Catch breath briefly puts a halo around all starters. Distances count in duels: the longer a pass or a shot, the less likely it succeeds.'),L('Dimensions de convention : terrain de 100 m de diamètre (rayon 50 m), ballon de 0,3 m, buts triangulaires de 6 m (dessinés environ 2,5 fois plus grands pour rester lisibles).','Game convention: an arena 100 m across (50 m radius), a 0.3 m ball, triangular goals 6 m wide (drawn about 2.5 times larger to stay readable).'),L('Dans un duel de passe, la phrase nomme le passeur, le receveur et le défenseur qui gêne : passe sans gêne, passe affaiblie, interception ou passe qui s’éteint.','In a pass duel, the sentence names the passer, the receiver and the defender who hampers it: clean pass, weakened pass, interception or a pass that fades out.')]))}</div>
     ${sec('Fatigue et blessures','Fatigue and injuries',li([L(`Porter le ballon, passer et tirer coûtent des HP ; un joueur qui ne participe pas à l’action en récupère un peu. Sous ${HP_LOW} HP, PS et TI sont divisés par 2.`,`Carrying, passing and shooting cost HP; a player not involved in the action recovers a little. Below ${HP_LOW} HP, PS and TI are halved.`),L('Après chaque journée, tout le monde récupère une partie de ses HP.','After every matchday everyone recovers part of their HP.'),L('Après chaque match, le risque de blessure augmente quand les HP sont bas ; absence de 1 à 3 journées en Élite, ÷ k ailleurs (2 à 6 en D1-D3 et en Semi-Pro).','After each match, injury risk rises when HP is low; out for 1 to 3 matchdays in Elite, ÷ k elsewhere (2 to 6 in D1-D3 and Semi-Pro).')]))}
     ${sec('Difficulté','Difficulty',li([L(`Trois niveaux, choisis à la création de la partie et définitifs : Facile, Normal, Difficile. Ils décalent d’un cran le niveau des clubs IA (${DIF_LV[0]} / 0 / +${DIF_LV[2]}), les recettes (sponsor et primes de victoire : ×${dnf(DIF_REV[0])} / ×1 / ×${dnf(DIF_REV[2])}) et les offres aux clubs (prix ×${dnf(OFR_MULT+DIF_OFR[0])} / ×${dnf(OFR_MULT)} / ×${dnf(OFR_MULT+DIF_OFR[2])}, ${OFR_PROT+DIF_PROT[0]} / ${OFR_PROT} / ${OFR_PROT+DIF_PROT[2]} joueurs protégés par club).`,`Three levels, chosen when the game is created and final: Easy, Normal, Hard. They shift by one step the AI clubs’ level (${DIF_LV[0]} / 0 / +${DIF_LV[2]}), income (sponsor and win bonuses: ×${dnf(DIF_REV[0])} / ×1 / ×${dnf(DIF_REV[2])}) and club offers (price ×${dnf(OFR_MULT+DIF_OFR[0])} / ×${dnf(OFR_MULT)} / ×${dnf(OFR_MULT+DIF_OFR[2])}, ${OFR_PROT+DIF_PROT[0]} / ${OFR_PROT} / ${OFR_PROT+DIF_PROT[2]} players protected per club).`)]))}
@@ -6032,14 +6059,28 @@ run(op);
 Lv.halfDone=true;
 }
 const CTLN=()=>[['auto',L('Automatique','Automatic')],['assist',L('Assisté','Assisted')],['man',L('Manuel','Manual')]];
-const DECL={dr:['Dribbler','Dribble'],pa:['Passer','Pass'],ti:['Tirer','Shoot'],tp:['Temporiser','Hold'],tk:['Tacler','Tackle'],ic:['Intercepter','Intercept'],cv:['Couvrir','Cover']};
+const DECL={dr:['Dribbler','Dribble'],pa:['Passer','Pass'],ti:['Tirer','Shoot'],tp:['Temporiser','Hold'],tk:['Tacler','Tackle'],ic:['Intercepter','Intercept'],cv:['Couvrir','Cover'],gl:['Plonger à gauche','Dive left'],gc:['Rester au centre','Stay central'],gr:['Plonger à droite','Dive right']};
+const decCh=P=>P.s?(P.k==='g'?DEC_G:DEC_O2).filter(c=>c in P.e):P.k==='o'?DEC_O:DEC_D;
 function decHTML(M,P){
-const o=P.k==='o',me=o?P.X.car:P.X.dfd,op=o?P.X.dfd:P.X.car,as=PREFS.ctl==='assist',pc=v=>Math.round(v*100)+(LANG==='en'?'%':' %'),hp=x=>`<span class="mono">${pc(x.p.hp/maxHP(x.p))}</span>`;
-return `<p class="dech"><b>${o?L('Ton porteur','Your carrier'):L('Ton défenseur','Your defender')}</b> ${esc(me.p.name)} ${hp(me)} · ${L('face à','against')} ${esc(op.p.name)} ${hp(op)}</p>`
-+`<div class="seg">${(o?DEC_O:DEC_D).map(c=>`<button class="chip" data-a="dch" data-v="${c}" aria-pressed="${as&&c===P.r}">${L(...DECL[c])} · ${pc(P.e[c])}</button>`).join('')}</div>`
-+`<p class="hint">${o?L('Chance estimée que ton action réussisse.','Estimated chance your action works.'):L('Chance estimée de récupérer le ballon.','Estimated chance to win the ball.')}${as?' '+L('Conseil : ','Advice: ')+L(...DECL[P.r])+'.':''}</p>`
+const k=P.k,o=k!=='d'&&k!=='g',s=P.s,as=PREFS.ctl==='assist',pc=v=>Math.round(v*100)+(LANG==='en'?'%':' %'),hp=x=>`<span class="mono">${pc(x.p.hp/maxHP(x.p))}</span>`;
+const me=k==='o2'?s.h:k==='g'?s.gk:o?P.X.car:P.X.dfd,op=k==='g'?s.h:k==='o2'?null:o?P.X.dfd:P.X.car;
+const who={o:['Ton porteur','Your carrier'],d:['Ton défenseur','Your defender'],o2:['Ton receveur','Your receiver'],g:['Ton gardien','Your keeper']}[k];
+const sd=k==='g'?' · '+(s.h.y?s.h.y<0?L('tir du côté gauche','shot from the left'):L('tir du côté droit','shot from the right'):L('tir dans l’axe','central shot')):'';
+return `<p class="dech"><b>${L(...who)}</b> ${esc(me.p.name)} ${hp(me)}${op?` · ${L('face à','against')} ${esc(op.p.name)} ${hp(op)}`:''}${sd}</p>`
++`<div class="seg">${decCh(P).map(c=>`<button class="chip" data-a="dch" data-v="${c}" aria-pressed="${as&&c===P.r}">${L(...DECL[c])} · ${pc(P.e[c])}</button>`).join('')}</div>`
++`<p class="hint">${k==='g'?L('Chance estimée d’arrêter le tir.','Estimated chance to stop the shot.'):o?L('Chance estimée que ton action réussisse.','Estimated chance your action works.'):L('Chance estimée de récupérer le ballon.','Estimated chance to win the ball.')}${as?' '+L('Conseil : ','Advice: ')+L(...DECL[P.r])+'.':''}</p>`
 +(as?`<button class="btn primary" data-a="dch" data-v="${P.r}">${L('Valider le conseil','Confirm advice')}</button>`:'');
 }
+function consHTML(Lv){
+const M=Lv.M,u=Lv.userSide,me=M[u],op=M[u==='h'?'a':'h'],mk=me.mk||{},ks=Object.keys(mk),fl=sd=>sd.lu.map((p,i)=>i).filter(i=>sd.slots[i]!=='GK'),on=!!Lv.cons;
+const fm=fl(me).filter(i=>!ks.some(k=>mk[k]===i)),fo=fl(op).filter(i=>!(i in mk)),opt=(sd,l)=>l.map(i=>`<option value="${i}">${esc(sd.lu[i].name)}</option>`).join('');
+return `<button class="btn small" data-a="lcons" aria-expanded="${on}" aria-controls="lvconsb">${L('Consignes','Instructions')}</button><div class="stack tight" id="lvconsb"${on?'':' hidden'}>`
++`<div class="row"><b>${L('Schéma de passes','Passing pattern')}</b><div class="seg">${SP_K.map((k,j)=>`<button class="chip" data-a="lsp" data-v="${k}" aria-pressed="${(me.sp||'eq')===k}">${L(...[['Équilibré','Balanced'],['Vers l’attaque','Forward'],['Jeu court','Short game']][j])}</button>`).join('')}</div></div>`
++`<b>${L('Marquage','Man-marking')}</b>${ks.map(k=>`<div class="row mkr"><span>${esc(me.lu[mk[k]].name)} → ${esc(op.lu[k].name)}</span><button class="btn small" data-a="lmkx" data-v="${k}" aria-label="${L('Retirer le marquage','Remove marking')} : ${esc(op.lu[k].name)}">×</button></div>`).join('')}`
++(ks.length<MK_N&&fm.length&&fo.length?`<div class="row mkr"><select id="mkm" aria-label="${L('Marqueur','Marker')}">${opt(me,fm)}</select><span aria-hidden="true">→</span><select id="mko" aria-label="${L('Joueur marqué','Marked player')}">${opt(op,fo)}</select><button class="btn small" data-a="lmk">${L('Marquer','Mark')}</button></div>`:'')
++`<p class="hint">${L(`Le marqueur suit son joueur et ne joue que contre lui ; il perd ${MK_HP} HP par phase. En Automatique, aucune consigne ne s’applique.`,`The marker follows his man and only plays against him; he loses ${MK_HP} HP per phase. In Automatic, no instruction applies.`)}</p></div>`;
+}
+const srHTML=Lv=>{const sd=Lv.M[Lv.userSide];return `<b>${L('Remplacements conseillés','Suggested substitutions')}</b>${Lv.sr.map(r=>{const p=sd.lu[r.i];return `<div>${esc(p.name)} <span class="mono">${Math.round(p.hp/maxHP(p)*100)}${LANG==='en'?'%':' %'}</span> → ${esc(r.b.name)}</div>`;}).join('')}<div class="row"><button class="btn primary small" data-a="srok">${L('Valider','Confirm')}</button><button class="btn small" data-a="srno">${L('Refuser','Decline')}</button></div>`;};
 function liveHTML(Lv){
 const M=Lv.M,H=M.h.team,A=M.a.team,u=Lv.userSide;
 return `<div class="grid2 lv"><div class="lvk2">
@@ -6052,7 +6093,7 @@ return `<div class="grid2 lv"><div class="lvk2">
   <div class="row"><button class="btn primary" id="pausebtn" data-a="pause"></button>
   <div class="seg">${[1,2,4].map(s=>`<button class="chip" data-a="speed" data-v="${s}" aria-pressed="${Lv.speed===s}">×${s}</button>`).join('')}</div>
   <button class="btn" data-a="skip">${L('Aller à la fin','Skip to the end')}</button>
-  ${fsBtn('match')}</div>${Lv.train?'':`<div id="lvdec" class="stack tight"><div class="seg" role="group" aria-label="${L('Contrôle du match','Match control')}">${CTLN().map(([k,l])=>`<button class="chip" data-a="lctl" data-v="${k}">${l}</button>`).join('')}</div><div id="dpan" role="group" aria-live="polite"></div></div>`}</section>
+  ${fsBtn('match')}</div>${Lv.train?'':`<div id="lvdec" class="stack tight"><div class="seg" role="group" aria-label="${L('Contrôle du match','Match control')}">${CTLN().map(([k,l])=>`<button class="chip" data-a="lctl" data-v="${k}">${l}</button>`).join('')}</div><div id="dpan" role="group" aria-live="polite"></div><div id="srpan" class="stack tight" role="group" aria-live="polite" aria-label="${L('Remplacements conseillés','Suggested substitutions')}" hidden></div><div id="lvcons" class="stack tight" hidden></div></div>`}</section>
   <section class="panel lvhalf" id="halfsec" hidden><div class="row between hqh"><h3>${L('Consigne','Instruction')}</h3><button class="icbtn hq" id="hqbtn" data-a="hq" aria-expanded="false" aria-controls="hqtxt" aria-label="${L('Rappel des consignes','What the instructions do')}">?</button></div><div class="hqt" id="hqtxt" hidden></div><div class="stack tight" id="halfpanel" style="margin-top:10px"></div></section></div>
   <div class="lvk1"><section class="panel lvteam"><div class="row between lvth"><h3>${L('Ton équipe','Your team')} · ${esc(M[u].team.short)}</h3><button class="btn qcons" id="qcons" data-a="fsconsigne" aria-expanded="false" aria-controls="halfsec">${L('Consigne','Instruction')}</button></div>
   <div id="lineup" style="margin-top:8px"></div><p class="hint" id="subinfo"></p><p class="hint hpleg" id="hpleg"></p><div id="subpanel"></div></section>
@@ -6191,7 +6232,9 @@ $('banner').innerHTML=bn.length?bn[0]+(bn.length>1?`<span class="bmore" aria-hid
 const dp=$('dpan'),pd=Lv.pend;
 document.querySelectorAll('[data-a=lctl]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===PREFS.ctl)));
 if(dp){const h=pd?decHTML(M,pd):'';if(dp._h!==h){dp.innerHTML=h;dp._h=h;}}
-$('pausebtn').disabled=!!pd;
+const mn=PREFS.ctl!=='auto'&&!M.over;
+[['srpan',mn&&Lv.sr?srHTML(Lv):''],['lvcons',mn?consHTML(Lv):'']].forEach(([id,h])=>{const e=$(id);if(e){e.hidden=!h;if(e._h!==h){e.innerHTML=h;e._h=h;}}});
+$('pausebtn').disabled=!!(pd||Lv.sr);
 $('pausebtn').textContent=half?L('Reprendre le match','Resume the match'):Lv.paused?(M.n===0?L(`Coup d'envoi`,'Kick-off'):L('Reprendre','Resume')):'Pause';
 const side=M[u];
 const mi=matchInfo(M,u);
@@ -6371,20 +6414,35 @@ const M=Lv.M;Lv.t0=0;Lv.f=0;
 liveAI(Lv,Lv.userSide==='h'?'a':'h');
 if(PREFS.ctl!=='auto'&&!Lv.train){
 M.ctl=Lv.userSide;const X=phaseOpen(M),k=decNeed(M,X);M.ctl=null;
-if(k){Lv.pend={X,k,r:decRec(M,X,k),e:decEst(M,X,k)};updateLive();const b=document.querySelector('#dpan [aria-pressed=true],#dpan [data-a=dch]');if(b)b.focus({preventScroll:true});return;}
-phaseRun(M,X);
+if(k){Lv.pend={X,k,r:decRec(M,X,k),e:decEst(M,X,k)};decShow();return;}
+genStart(Lv,X);return;
 }else phase(M);
 tickEnd(Lv);
 }
-const decRun=(M,P,c)=>phaseRun(M,P.X,P.k==='o'?c:null,P.k==='d'?c:null);
-function decPlay(c){const Lv=UI.live,P=Lv.pend;Lv.pend=null;decRun(Lv.M,P,c);tickEnd(Lv);}
+const decShow=()=>{updateLive();const b=document.querySelector('#dpan [aria-pressed=true]')||document.querySelector('#dpan [data-a=dch]');if(b)b.focus({preventScroll:true});};
+const decRun=(M,P,c)=>{if(P.s){const g=UI.live.g;UI.live.g=null;let r=g.next(c);while(!r.done)r=g.next();return r.value;}return phaseRun(M,P.X,P.k==='o'?c:null,P.k==='d'?c:null);};
+function genStart(Lv,X,ch,cd){Lv.pend0=X;Lv.g=phaseGen(Lv.M,X,ch,cd);genStep(Lv);}
+function genStep(Lv,c){
+const M=Lv.M,r=Lv.g.next(c);
+if(!r.done){const s=r.value;Lv.pend={X:Lv.pend0,s,k:s.k,r:decRec(M,Lv.pend0,s.k,s),e:decEst(M,Lv.pend0,s.k,s)};decShow();return;}
+Lv.g=null;tickEnd(Lv);
+}
+function decPlay(c){const Lv=UI.live,P=Lv.pend;Lv.pend=null;if(P.s)genStep(Lv,c);else{genStart(Lv,P.X,P.k==='o'?c:null,P.k==='d'?c:null);}}
 function tickEnd(Lv){
 const M=Lv.M,opp=Lv.userSide==='h'?M.a:M.h;
 if(M.n===27&&!M.ot)aiSubs(opp);
 if(M.status==='half'){aiSubs(opp);Lv.paused=true;}
 sndGoals(Lv);
 if(M.over){finishLive();return;}
+if(PREFS.ctl!=='auto'&&!Lv.train&&!M.ot&&(M.status==='half'||M.n===27)){const sd=M[Lv.userSide],r=subRec(sd);if(r.length){Lv.sr=r.map(x=>({...x,p:sd.lu[x.i]}));Lv.paused=true;}}
 trackAlerts(Lv);pdecCheck(Lv);
+updateLive();nextTick();
+if(Lv.sr){const b=document.querySelector('#srpan [data-a=srok]');if(b)b.focus({preventScroll:true});}
+}
+function srDone(Lv,ok){
+const M=Lv.M,u=Lv.userSide,sd=M[u];
+if(ok)Lv.sr.forEach(r=>{const out=sd.lu[r.i];if(sd.subs<3&&out===r.p&&sd.bench.includes(r.b)&&!r.b.inj){doSub(sd,r.i,r.b,M);M.log.push({sd:u,t:clk(M.n),type:'sys',txt:L(`Remplacement : ${nm(r.b)} remplace ${nm(out)}.`,`Substitution: ${nm(r.b)} replaces ${nm(out)}.`)});}});
+Lv.sr=null;Lv.paused=M.status==='half'||!!Lv.dp||Lv.subSlot!=null;
 updateLive();nextTick();
 }
 function pdecCheck(Lv){
@@ -6832,8 +6890,14 @@ case 'cerpref':PREFS.cer=d.v==='on';savePrefs();render();break;
 case 'manim':if(!RMQ.matches){PREFS.manim=d.v==='on';savePrefs();altSync();render();}break;
 case 'pdec':PREFS.pdec=d.v==='on';savePrefs();render();break;
 case 'ctl':if(CTLN().some(x=>x[0]===d.v)){PREFS.ctl=d.v;savePrefs();render();}break;
-case 'lctl':{const Lv=UI.live;if(!Lv||Lv.done||Lv.train||!CTLN().some(x=>x[0]===d.v))break;PREFS.ctl=d.v;savePrefs();if(Lv.pend&&d.v==='auto')decPlay(null);else updateLive();break;}
-case 'dch':{const P=UI.live&&UI.live.pend;if(P&&(P.k==='o'?DEC_O:DEC_D).includes(d.v))decPlay(d.v);break;}
+case 'lctl':{const Lv=UI.live;if(!Lv||Lv.done||Lv.train||!CTLN().some(x=>x[0]===d.v))break;PREFS.ctl=d.v;savePrefs();if(d.v==='auto'&&Lv.pend){const P=Lv.pend;Lv.pend=null;decRun(Lv.M,P);tickEnd(Lv);}else if(d.v==='auto'&&Lv.sr)srDone(Lv,false);else updateLive();break;}
+case 'dch':{const P=UI.live&&UI.live.pend;if(P&&decCh(P).includes(d.v))decPlay(d.v);break;}
+case 'srok':case 'srno':{const Lv=UI.live;if(Lv&&Lv.sr&&!Lv.done)srDone(Lv,a==='srok');break;}
+case 'lcons':{const Lv=UI.live;if(!Lv||Lv.done)break;Lv.cons=!Lv.cons;updateLive();const b=document.querySelector('[data-a=lcons]');if(b)b.focus();break;}
+case 'lsp':{const Lv=UI.live;if(!Lv||Lv.done||Lv.train||!SP_K.includes(d.v))break;Lv.M[Lv.userSide].sp=d.v==='eq'?null:d.v;updateLive();break;}
+case 'lmk':case 'lmkx':{const Lv=UI.live;if(!Lv||Lv.done||Lv.train)break;const me=Lv.M[Lv.userSide],mk={...me.mk};
+if(a==='lmkx')delete mk[d.v];else{const $=id=>document.getElementById(id),m=$('mkm'),o=$('mko');if(!m||!o||Object.keys(mk).length>=MK_N)break;const i=+m.value,j=+o.value;const op=Lv.M[Lv.userSide==='h'?'a':'h'];if(Object.values(mk).includes(i)||j in mk||me.slots[i]==='GK'||!op.lu[j]||op.slots[j]==='GK')break;mk[j]=i;}
+me.mk=Object.keys(mk).length?mk:null;updateLive();const b=document.querySelector(a==='lmk'?'#lvcons [data-a=lmkx]':'#mkm,[data-a=lcons]');if(b)b.focus();break;}
 case 'wpref':PREFS.hideWelcome=d.v==='off';savePrefs();render();break;
 case 'tpref':PREFS.tuto.off=d.v==='off';savePrefs();render();break;
 case 'treset':PREFS.tuto={off:false,seen:[]};savePrefs();render();break;
@@ -6999,7 +7063,7 @@ case 'trncont':trnCont();break;
 case 'trnview':UI.trnView=d.v==='f'?'f':'m';render();break;
 case 'sndtest':SND.g=true;sndFx('goal',0,true);break;
 case 'pause':{
-const Lv=UI.live,M=Lv.M;if(Lv.pend)break;
+const Lv=UI.live,M=Lv.M;if(Lv.pend||Lv.sr)break;
 if(M.status==='half'){resolveHalf(Lv,false);M.status='play';Lv.paused=false;}else Lv.paused=!Lv.paused;
 if(!Lv.paused){Lv.halfPick=null;Lv.dp=0;}
 updateLive();nextTick();break;}
@@ -7018,6 +7082,7 @@ case 'speed':{UI.live.speed=+d.v;document.querySelectorAll('[data-a="speed"]').f
 case 'skip':{
 const Lv=UI.live,M=Lv.M;stopTimer();Lv.q=1;
 const opp=Lv.userSide==='h'?M.a:M.h,me=M[Lv.userSide];
+if(Lv.sr){Lv.sr=null;if(M.n===27&&!M.ot)aiSubs(me);}
 if(M.status==='half'){aiSubs(opp);aiSubs(me);resolveHalf(Lv,true);M.status='play';}
 while(!M.over){const P=Lv.pend;if(P){Lv.pend=null;decRun(M,P,P.r);}else{liveAI(Lv,'h');liveAI(Lv,'a');phase(M);}
 if(M.status==='half'){aiSubs(opp);aiSubs(me);resolveHalf(Lv,true);M.status='play';}if(M.n===27&&!M.ot){aiSubs(opp);aiSubs(me);}}
@@ -7031,7 +7096,7 @@ const Lv=UI.live,M=Lv.M,side=M[Lv.userSide],b=side.bench.find(x=>x.id===+d.id);
 if(!b||side.subs>=3)break;
 const out=doSub(side,Lv.subSlot,b,M);
 M.log.push({sd:Lv.userSide,t:clk(M.n),type:'sys',txt:L(`Remplacement : ${nm(b)} remplace ${nm(out)}.`,`Substitution: ${nm(b)} replaces ${nm(out)}.`)});
-Lv.subSlot=null;updateLive();break;}
+Lv.subSlot=null;if(Lv.sr){Lv.sr=subRec(side).map(x=>({...x,p:side.lu[x.i]}));if(!Lv.sr.length){srDone(Lv,false);break;}}updateLive();break;}
 case 'jtog':{UI.jopen=!jrnOpen();const el=document.querySelector('.hb4');if(el){const t=document.createElement('div');t.innerHTML=homeJrn();el.replaceWith(t.firstElementChild);document.querySelector('.jtg')?.focus();}break;}
 case 'duel':{const Lv=UI.live;if(!Lv)break;const o=Lv.open||(Lv.open=new Set()),i=+d.i;if(o.has(i))o.delete(i);else o.add(i);refreshFeed();break;}
 case 'cont':completeDay(UI.live);break;

@@ -8,6 +8,28 @@ Version française : [patchnoteFR.md](patchnoteFR.md)
 
 ---
 
+## v0.45 - Interactive match, second step
+
+### Gameplay
+- In Assisted and Manual, the live match also stops after each successful pass by your club: your receiver can Pass (two passes at most), Shoot or Hold.
+- Facing an opposing shot, your keeper can dive left, stay central or dive right; the shot's side depends on the shooter's lane, and the right side helps the save.
+- In-match instructions: a passing pattern (Balanced, Forward, Short game) and up to two man-markings. The marker only plays against his man and loses 3 HP per phase.
+- At half-time and at phase 27, the game suggests replacing an exhausted starter with a substitute just as effective in his position; you confirm or decline.
+- Each new choice shows its estimated chance; in Assisted, the advice is preselected.
+- Opposing clubs, quick simulation, training and the Challenge stay in Automatic; in Automatic, instructions have no effect.
+
+### Interface
+- Decision panel extended to the receiver and the keeper.
+- "Instructions" button under the decision panel, collapsed by default at each match.
+- "Suggested substitutions" panel with Confirm and Decline; manual substitutions are still available.
+- The Game rules describe the interactive match.
+
+### Technical
+- Slightly heavier file: 825 KB instead of 817 KB.
+
+### Fixes
+- In Assisted, focus now lands on the advised choice, also for the carrier's and defender's choices.
+
 ## v0.44 - Match control
 
 ### Gameplay
