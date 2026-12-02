@@ -8,6 +8,15 @@ Version française : [patchnoteFR.md](patchnoteFR.md)
 
 ---
 
+## v0.47 - Polish
+
+### Interface
+- With glass effects on, the top bar is now opaque: text no longer shows through it when the page scrolls.
+
+### Technical
+- The game font is fixed for Firefox: no more font warning in the console.
+- File size unchanged: 832 KB.
+
 ## v0.46 - Interactive match, third step: techniques
 
 ### Gameplay

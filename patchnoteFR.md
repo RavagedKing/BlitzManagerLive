@@ -8,6 +8,15 @@ English version: [patchnoteEN.md](patchnoteEN.md)
 
 ---
 
+## v0.47 - Finitions
+
+### Interface
+- Avec les effets glass, la barre du haut est désormais opaque : le texte ne se devine plus dessous quand la page défile.
+
+### Technique
+- La police du jeu est réparée pour Firefox : plus d'avertissement de police dans la console.
+- Taille du fichier inchangée : 832 Ko.
+
 ## v0.46 - Match interactif, troisième étape : les techniques
 
 ### Gameplay
