@@ -8,6 +8,27 @@ English version: [patchnoteEN.md](patchnoteEN.md)
 
 ---
 
+## v0.46 - Match interactif, troisième étape : les techniques
+
+### Gameplay
+- Six techniques arrivent, une par famille : Frappe puissante (tir), Passe tendue (passe), Crochet (dribble), Charge (tacle), Anticipation (interception), Parade (gardien).
+- Chaque joueur en équipe deux au plus, de familles différentes, si son poste le permet et si la stat liée vaut au moins 50.
+- En Assisté et en Manuel, une technique s'ajoute à un choix (par exemple « Tirer + Frappe puissante ») : elle coûte des HP et sert 3 fois par match au plus pour chaque joueur ; elle n'est proposée que s'il reste assez de HP.
+- Après une passe adverse réussie, ton défenseur (le marqueur du porteur, sinon le plus proche) choisit : Intercepter, Couvrir ou Laisser jouer.
+- En Assisté, le conseil peut proposer une technique quand le joueur a encore au moins la moitié de ses HP.
+- Les clubs adverses, la simulation rapide, l'entraînement et le Défi restent en Automatique, sans technique.
+
+### Interface
+- Page Match, avant le coup d'envoi : section « Techniques » repliable sous le Comparatif, une ligne par joueur.
+- Fiche du joueur dans Effectif : rubrique « Techniques » au-dessus du Programme individuel.
+- Infobulle de chaque technique : effet, coût en HP et stat demandée.
+- Panneau de décision : choix avec technique et choix de ton défenseur après une passe adverse.
+- Les Règles du jeu décrivent les techniques.
+
+### Technique
+- Les techniques équipées sont gardées dans la sauvegarde ; les anciennes sauvegardes se chargent sans changement.
+- Fichier un peu plus lourd : 832 Ko au lieu de 825 Ko.
+
 ## v0.45 - Match interactif, deuxième étape
 
 ### Gameplay

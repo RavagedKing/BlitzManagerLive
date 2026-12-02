@@ -8,6 +8,27 @@ Version française : [patchnoteFR.md](patchnoteFR.md)
 
 ---
 
+## v0.46 - Interactive match, third step: techniques
+
+### Gameplay
+- Six techniques arrive, one per family: Power strike (shot), Driven pass (pass), Hook turn (dribble), Charge (tackle), Anticipation (interception), Reflex save (keeper).
+- Each player equips two at most, from different families, if his position allows it and the linked stat is at least 50.
+- In Assisted and Manual, a technique adds to a choice (for example "Shoot + Power strike"): it costs HP and can be used 3 times per match at most for each player; it is only offered when enough HP remain.
+- After a successful opposing pass, your defender (the carrier's marker, otherwise the closest one) chooses: Intercept, Cover or Let play.
+- In Assisted, the advice can suggest a technique when the player still has at least half of his HP.
+- Opposing clubs, quick simulation, training and the Challenge stay in Automatic, without techniques.
+
+### Interface
+- Match page, before kick-off: collapsible "Techniques" section under the Comparison, one row per player.
+- Player sheet in Squad: "Techniques" section above the Individual programme.
+- Tooltip on each technique: effect, HP cost and required stat.
+- Decision panel: choices with a technique and your defender's choice after an opposing pass.
+- The Game rules describe techniques.
+
+### Technical
+- Equipped techniques are kept in the save; older saves load unchanged.
+- Slightly heavier file: 832 KB instead of 825 KB.
+
 ## v0.45 - Interactive match, second step
 
 ### Gameplay
