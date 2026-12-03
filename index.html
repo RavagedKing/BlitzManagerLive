@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv=Content-Security-Policy content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';font-src data:;img-src data:;base-uri 'none';form-action 'none'"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv=Content-Security-Policy content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';font-src data:;img-src data:;base-uri 'none';form-action 'none'"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel=icon href=data:,></head><body>
 <title>Blitz Manager</title>
 <script id=th>document.documentElement.setAttribute('data-theme','dark')</script>   <!-- UI-111 / D188 : Sombre seul, posé avant le style (aucun flash) -->
 <style>
@@ -991,7 +991,7 @@ html[data-dlg],html[data-dlg] body{overflow:hidden}
   .hm{gap:10px}
   .hm .panel{padding:12px}
   .hm .hx{display:none}
-  .hm .tbl th,.hm .tbl td{padding-inline:5px}
+  :is(.hm,.prose) .tbl :is(th,td){padding-inline:5px}
   .jsc{max-height:150px}
   .hm .news div{grid-template-columns:30px minmax(0,1fr);gap:6px}
 }
@@ -1147,9 +1147,9 @@ html[data-dlg],html[data-dlg] body{overflow:hidden}
 /* UI-61 · mode Alt : fond, verre, anneau de la Sphère, bulles. Aucune couleur en dur : tout vient des variables --alt-* ci-dessus. */
 :root[data-alt] body{background:var(--alt-sky-2)}
 :root[data-alt] body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse 80% 42% at 50% -6%,var(--alt-glow),transparent 70%),linear-gradient(180deg,var(--alt-sky-1),var(--alt-sky-2) 55%,var(--alt-sky-3))}
-:root[data-alt] :is(.panel,.bnav,.dlgbox,.bsheet,.bellmenu,.fsc,.tnews){-webkit-backdrop-filter:blur(var(--alt-blur));backdrop-filter:blur(var(--alt-blur))}
+:root[data-alt] :is(.panel,.dlgbox,.bsheet,.bellmenu,.fsc,.tnews){-webkit-backdrop-filter:blur(var(--alt-blur));backdrop-filter:blur(var(--alt-blur))}
 :root[data-alt] :is(.bnav,.dlgbox,.bsheet,.bellmenu,.fsc,.shnav){background:var(--alt-glass-hi)}
-:root[data-alt] .top{background:linear-gradient(var(--bg),var(--bg)),var(--alt-base)}   /* D436 : barre du haut opaque (verre posé sur le fond uni d'Alt), sans flou */
+:root[data-alt] :is(.top,.bnav){background:linear-gradient(var(--bg),var(--bg)),var(--alt-base)}   /* D436 : barre du haut opaque (verre posé sur le fond uni d'Alt), sans flou */
 :root[data-alt] .fs{background:var(--alt-base)}
 :root[data-alt] .pm .panel{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--alt-glass-pm)}   /* page Match : flou coupé, alpha 0,90 */
 :root[data-alt] .sv-water{fill:color-mix(in srgb,var(--sw,var(--water)) 18%,var(--alt-base));stroke:var(--alt-ring);stroke-width:3;vector-effect:non-scaling-stroke}   /* Sphère opaque, anneau 3 px */
@@ -3743,13 +3743,13 @@ try{['pointerdown','pointerup','keydown','touchend'].forEach(e=>window.addEventL
 document.addEventListener('visibilitychange',()=>{try{const c=SND.c;if(!c)return;sndP(document.hidden?c.suspend():c.resume());}catch(e){}});}catch(e){}
 const DN=()=>DIV_NAME.slice(0,DIV_SIZE.length).map((n,i)=>i?n:L('Élite','Elite'));
 const DNS=()=>DN().map(n=>n.replace(/^Semi-Pro /,'SP'));
-const VERSION='v0.47';
+const VERSION='v0.48';
 const RAL_K=1.5,PDEC_N=33,PDEC_GAP=1,PDEC_MAX=2,CROWD_MIN=.15;
 const COACH_MAX=20,NEWS_MAX=3;
 const CREDITS={thanks:['Merci à toutes celles et ceux qui ont aidé, testé et encouragé ce projet.','Thanks to everyone who helped, tested and encouraged this project.'],special:['Sokomaa','Manda','Pyllouzard','Nikje','Dockbrown','Vaslabas','Loska','Santos','Snoop']};
 const TITLE_NEWS=[
 {t:['Remerciements','Thanks'],b:['Merci à toutes les personnes prenant le temps de tester ce projet. Remerciement spécial pour les amis qui se reconnaîtront. N’hésitez pas à me communiquer vos remarques et suggestions, et surtout, amusez-vous !','Thank you to everyone taking the time to test this project. Special thanks to the friends who will recognise themselves. Feel free to send me your remarks and suggestions, and above all, have fun!']},
-{v:VERSION,t:['Nouveautés v0.47','What\'s new in v0.47'],b:['v0.47 : finitions. La barre du haut est désormais opaque : le contenu ne se devine plus dessous au défilement. La police du texte est réparée pour Firefox.','v0.47: polish. The top bar is now opaque: content no longer shows through it when scrolling. The text font is fixed for Firefox.']}
+{v:VERSION,t:['Nouveautés v0.48','What\'s new in v0.48'],b:['v0.48 : finitions. La barre du bas est désormais opaque, comme celle du haut. Le journal français liste à nouveau les joueurs entraînés. La page Règles ne déborde plus sur un petit écran.','v0.48: polish. The bottom bar is now opaque, like the top one. The French log lists trained players again. The Rules page no longer overflows on a small screen.']}
 ];
 const TUTO={
 squad:[['Ton effectif','Your squad'],['Tes joueurs et leurs stats. Ouvre une fiche pour voir le radar et l’historique, et dépenser les points de talent gagnés à chaque niveau.','Your players and their stats. Open a sheet to see the radar and history, and to spend the talent points earned at each level.']],
@@ -6541,7 +6541,7 @@ const opp=Lv.M[home?'a':'h'].team;
 news(()=>L(`${won?'Victoire':'Défaite'} ${res.hs}–${res.as}${res.ot?' (prol.)':''} ${home?'contre':'à'} ${opp.short}. Résultat net : ${signed(Lv.rep.fin.net)} gils.${res.mvp?` Meilleure note : ${res.mvp.name}.`:''}`,`${won?'Win':'Loss'} ${res.hs}–${res.as}${res.ot?' (OT)':''} ${home?'vs':'at'} ${opp.short}. Net result: ${signed(Lv.rep.fin.net)} gil.${res.mvp?` Top rating: ${res.mvp.name}.`:''}`),'match');
 const ups=Lv.rep.rows.filter(r=>r.ups>0);
 if(ups.length)news(()=>L('Niveau supérieur : ','Level up: ')+ups.slice(0,4).map(r=>`${r.p.name} (${L('niv','lvl')} ${r.p.lvl})`).join(', ')+(ups.length>4?` (+${ups.length-4})`:'')+'.','effectif');
-if(Lv.rep.tg.length)news(B('Entraînement : ','Training: ')+Lv.rep.tg.slice(0,4).join(', ')+'.','effectif');
+if(Lv.rep.tg.length)news(()=>L('Entraînement : ','Training: ')+Lv.rep.tg.slice(0,4).join(', ')+'.','effectif');
 if(Lv.rep.up)news(B(`Niveau d’entraîneur ${Lv.rep.clvl}`,`Coach level ${Lv.rep.clvl}`)+(Lv.rep.newForms.length?' : '+Lv.rep.newForms.join(', ')+'.':'.'),'club');
 Lv.rep.badges.forEach(b=>news(()=>L('Badge obtenu : ','Badge earned: ')+P(b.n)+'.','club'));
 afterDay(G);

@@ -8,6 +8,19 @@ Version française : [patchnoteFR.md](patchnoteFR.md)
 
 ---
 
+## v0.48 - Polish, continued
+
+### Interface
+- With glass effects on, the bottom bar is now opaque, like the top one: text no longer shows through it when the page scrolls.
+- Rules › Stadium and finances now fits a small phone screen, with no horizontal scrolling.
+
+### Technical
+- File size unchanged: 832 KB.
+
+### Fixes
+- The French log lists trained players again after "Entraînement :".
+- No more icon error in the browser console.
+
 ## v0.47 - Polish
 
 ### Interface

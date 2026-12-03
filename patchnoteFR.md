@@ -8,6 +8,19 @@ English version: [patchnoteEN.md](patchnoteEN.md)
 
 ---
 
+## v0.48 - Finitions, suite
+
+### Interface
+- Avec les effets glass, la barre du bas est désormais opaque, comme celle du haut : le texte ne se devine plus dessous quand la page défile.
+- Règles › Stade et finances tient désormais dans un petit écran de téléphone, sans défilement horizontal.
+
+### Technique
+- Taille du fichier inchangée : 832 Ko.
+
+### Correctifs
+- Le journal en français liste à nouveau les joueurs entraînés après « Entraînement : ».
+- Plus d'erreur d'icône dans la console du navigateur.
+
 ## v0.47 - Finitions
 
 ### Interface
