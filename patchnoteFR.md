@@ -8,6 +8,24 @@ English version: [patchnoteEN.md](patchnoteEN.md)
 
 ---
 
+## v0.49 - Passives et caractères
+
+### Gameplay
+- Chaque joueur assez fort (stat de la passive à 70 ou plus) a une passive : Réflexes, Tacle sûr, Placement, Vision, Sang-froid, Équilibre, Souffle ou Récupération. Elle est choisie pour lui, ou par toi dans sa fiche (retour à Auto possible).
+- Environ un joueur sur trois a un trait de caractère qui joue selon le moment du match : Explosif, Finisseur, Roc, Meneur, Nerveux, Décisif, Chasseur ou Perso.
+- Chaque race a sa technique : Passe millimétrée, Bélier, Tir arqué, Glissade et Relance, en plus des six techniques existantes.
+- Passives et caractères jouent dans tous les matchs, pour tous les clubs, mode Automatique compris.
+
+### Équilibrage
+- Aucune passive ni technique ne domine : écarts de quelques points au plus sur des milliers de matchs simulés ; la ligue garde ses repères (buts, victoires à domicile, favoris).
+
+### Interface
+- Fiche du joueur : rubrique Passive compacte ; puce de caractère dans l'Effectif ; infobulles et Règles (Passives, Caractère, techniques de race) mises à jour.
+
+### Technique
+- Taille du fichier : 842 Ko (+ 9 Ko). Simulation à peine plus lente qu'avant (+ 3 %).
+- Les anciennes sauvegardes se chargent sans changement.
+
 ## v0.48 - Finitions, suite
 
 ### Interface
