@@ -8,6 +8,24 @@ Version française : [patchnoteFR.md](patchnoteFR.md)
 
 ---
 
+## v0.49 - Passives and character
+
+### Gameplay
+- Every strong enough player (passive stat at 70 or more) has a passive: Reflexes, Clean tackle, Positioning, Vision, Composure, Balance, Stamina or Recovery. It is picked for them, or by you in their card (back to Auto at any time).
+- About one player in three has a character trait that depends on the moment of the match: Explosive, Finisher, Rock, Leader, Nervous, Clutch, Hunter or Selfish.
+- Every race has its technique: Pinpoint pass, Battering ram, Arcing shot, Glide and Quick release, on top of the six existing techniques.
+- Passives and character play in every match, for every club, Automatic mode included.
+
+### Balance
+- No passive or technique dominates: a few points of difference at most over thousands of simulated matches; the league keeps its marks (goals, home wins, favourites).
+
+### Interface
+- Player card: compact Passive section; character chip in the Squad; tooltips and Rules (Passives, Character, race techniques) updated.
+
+### Technical
+- File size: 842 KB (+ 9 KB). Simulation barely slower than before (+ 3%).
+- Old saves load unchanged.
+
 ## v0.48 - Polish, continued
 
 ### Interface
