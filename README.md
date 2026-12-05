@@ -2,7 +2,7 @@
 
 Jeu de gestion de Blitzball dans le navigateur : compose ton équipe, règle ta tactique, mène ton club saison après saison.
 
-Jouer : https://ravagedking.github.io/blitz-manager/
+Jouer : https://ravagedking.github.io/BlitzManagerLive/
 
 - Un seul fichier HTML, aucune installation, FR (défaut) et EN.
 - Les parties sont sauvegardées dans ton navigateur, pour cette adresse seulement.
@@ -13,7 +13,7 @@ Projet de fan, sans lien avec Square Enix ; les noms et termes d'origine apparti
 
 -----
 
-### VERSION ACTUELLE : V0.49 ( Consulter patchnoteFR.md pour plus de détails )
+### VERSION ACTUELLE : V0.50 ( Consulter patchnoteFR.md pour plus de détails )
 
 -----
 
@@ -21,7 +21,7 @@ Projet de fan, sans lien avec Square Enix ; les noms et termes d'origine apparti
 
 Browser-based Blitzball management game: build your team, set your tactics, and lead your club season after season.
 
-Play: https://ravagedking.github.io/blitz-manager/
+Play: https://ravagedking.github.io/BlitzManagerLive/
 
 - Single HTML file: No installation required, available in FR (default) and EN.
 - Local saves: Games are saved directly in your browser, specific to this URL only.
@@ -32,6 +32,6 @@ Fan project, not affiliated with Square Enix; all original names and terms belon
 
 -----
 
-### ACTUAL VERSION : V0.49 ( Consult patchnoteEN.md for more details )
+### ACTUAL VERSION : V0.50 ( Consult patchnoteEN.md for more details )
 
 -----

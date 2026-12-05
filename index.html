@@ -1866,7 +1866,7 @@ const bad=error=>({ok:false,error}),isO=x=>!!x&&typeof x==='object'&&!Array.isAr
 if(typeof text!=='string')return bad('json');
 if(text.length>CLUBDEF_MAX)return bad('invalid');
 let o;try{o=JSON.parse(text.replace(/^﻿/,''));}catch(e){return bad('json');}
-if(!isO(o)||o.app!=='blitz-manager-club'||o.fmt!==1||!isO(o.club))return bad('format');
+if(!isO(o)||o.app!=='BlitzManager-club'&&o.app!=='blitz-manager-club'||o.fmt!==1||!isO(o.club))return bad('format');
 const c=o.club,name=clubName(c.name),short=typeof c.short==='string'?c.short.toUpperCase():'';
 if(!name||short.length<CODE_MIN||short.length>CODE_MAX||/[^A-Z0-9]/.test(short)||typeof c.color!=='string'||!/^#[0-9a-fA-F]{6}$/.test(c.color))return bad('invalid');
 const d={name,short,color:c.color},t={g:0,color:c.color,emblem:0,crest:c.crest,sl:c.sl,jr:c.jr,jw:c.jw,story:c.story};
@@ -1881,7 +1881,7 @@ if(!rn)u.name=d.name;if(!rc)u.short=d.short;u.color=d.color;if(d.emblem!==undefi
 ['sl','jr','jw','crest','story'].forEach(k=>{if(d[k]!==undefined)u[k]=d[k];else delete u[k];});
 return rc?'code':rn?'name':'';
 }
-function clubDefOut(t){const c={name:t.name,short:t.short,color:t.color,emblem:t.emblem};['sl','jr','jw','crest','story'].forEach(k=>{if(t[k]!==undefined)c[k]=t[k];});if(c.jw>2)c.jw=0;return{text:JSON.stringify({app:'blitz-manager-club',fmt:1,club:c}),name:'blitz-manager-club-'+t.short+'.json'};}
+function clubDefOut(t){const c={name:t.name,short:t.short,color:t.color,emblem:t.emblem};['sl','jr','jw','crest','story'].forEach(k=>{if(t[k]!==undefined)c[k]=t[k];});if(c.jw>2)c.jw=0;return{text:JSON.stringify({app:'BlitzManager-club',fmt:1,club:c}),name:'BlitzManager-club-'+t.short+'.json'};}
 const wdModeOf=g=>g.wd===undefined?4:isO(g.wd)&&Array.isArray(g.wd.m)?(g.wd.m.length===56?4:g.wd.m.length===104?7:0):0;
 const okLic=g=>g.lic===undefined||okI(g.lic,1,9999)&&!!g.wd&&isO(g.wd)&&Array.isArray(g.wd.m)&&g.wd.m.length===104;
 function migrateSave(g){const n=DIV_SIZE.length,r=migrateSave0(g);if(!r)wdMode(n);return r;}
@@ -1903,8 +1903,8 @@ const d=now instanceof Date&&!isNaN(now)?now:new Date();
 const z=n=>String(n).padStart(2,'0');
 try{
 return {
-text:JSON.stringify({app:'blitz-manager',v:G.v,exportedAt:d.toISOString(),game:G}),
-name:'blitz-manager-save-v'+G.v+'-'+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'.json'
+text:JSON.stringify({app:'BlitzManager',v:G.v,exportedAt:d.toISOString(),game:G}),
+name:'BlitzManager-save-v'+G.v+'-'+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'.json'
 };
 }catch(e){return null;}
 }
@@ -1923,7 +1923,7 @@ const isObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
 if(typeof text!=='string')return bad('json');
 let o;
 try{o=JSON.parse(text.replace(/^﻿/,''));}catch(e){return bad('json');}
-if(!isObj(o)||o.app!=='blitz-manager'||!Number.isInteger(o.v)||!isObj(o.game)||!Number.isInteger(o.game.v))return bad('format');
+if(!isObj(o)||(o.app!=='BlitzManager'&&o.app!=='blitz-manager')||!Number.isInteger(o.v)||!isObj(o.game)||!Number.isInteger(o.game.v))return bad('format');
 if(o.v!==13||o.game.v!==o.v)return bad('version');
 const g=o.game,nv=wdModeOf(g);if(!nv)return bad('invalid');wdMode(nv);
 if(!okTrn(g.trn)||!okPal(g.pal)||!okDfi(g.dfi)||!okWdT(g)||!okLic(g)||!okIa(g)||!okRc(g)||!okEn(g.en)||!okL2(g)||!okAc(g)||!okNw(g))return bad('invalid');
@@ -3642,7 +3642,7 @@ return Object.keys(N).every(k=>['z','p','c','r','e','b','q','k','t'].includes(k)
 const app=document.getElementById('app');
 let G=null;
 const UI={og:{},prev:null,sect:'accueil',tab:'home',last:lastDef(),ptab:'ov',rtab:'tuto',csel:null,ctab:'ov',bdur:0,sort:'pos',sdir:1,msort:'ovr',mdir:-1,sel:null,msel:null,confirm:null,cedit:false,live:null,timer:null,resDay:null,toastT:null,scr:'title',step:1,draft:{coach:''},saved:null,dlg:null,fs:null,fl:{s:{},m:{}},newsI:0,jf:'all',jn:30,warn:false,xmsg:null,xpend:null,xtxt:null,xpaste:false,xptxt:'',mode:'season',px:{t:0,c:1,s:0,k:0,d:0,z:0,w:4,u:[],r:[],cf:0,xc:0},jt:0,jab:0,jg:0,js:0,cl:'bg',tr:{opp:null,how:'live'},bell:false,ltxt:null,lconf:false};
-const KEY='blitz-manager-v2',PKEY='blitz-manager-prefs',SKEYS=[KEY,KEY+'-2',KEY+'-3'];
+const KEY='BlitzManager-v2',PKEY='BlitzManager-prefs',SKEYS=[KEY,KEY+'-2',KEY+'-3'];
 let SLOT=0,SFAIL=false;
 const PREFS={lang:'fr',theme:'dark',nav:'bar',hideWelcome:false,log:true,alt:false,glass:true,altAnim:true,cer:true,manim:true,pdec:true,ctl:'auto',snd:{fx:true,mus:false,vol:5},tuto:{off:false,seen:[]}};
 let LOGC=null,LOGDEAD=false,LOGBOUND=false;
@@ -3778,13 +3778,13 @@ try{['pointerdown','pointerup','keydown','touchend'].forEach(e=>window.addEventL
 document.addEventListener('visibilitychange',()=>{try{const c=SND.c;if(!c)return;sndP(document.hidden?c.suspend():c.resume());}catch(e){}});}catch(e){}
 const DN=()=>DIV_NAME.slice(0,DIV_SIZE.length).map((n,i)=>i?n:L('Élite','Elite'));
 const DNS=()=>DN().map(n=>n.replace(/^Semi-Pro /,'SP'));
-const VERSION='v0.49';
+const VERSION='v0.50';
 const RAL_K=1.5,PDEC_N=33,PDEC_GAP=1,PDEC_MAX=2,CROWD_MIN=.15;
 const COACH_MAX=20,NEWS_MAX=3;
 const CREDITS={thanks:['Merci à toutes celles et ceux qui ont aidé, testé et encouragé ce projet.','Thanks to everyone who helped, tested and encouraged this project.'],special:['Sokomaa','Manda','Pyllouzard','Nikje','Dockbrown','Vaslabas','Loska','Santos','Snoop']};
 const TITLE_NEWS=[
 {t:['Remerciements','Thanks'],b:['Merci à toutes les personnes prenant le temps de tester ce projet. Remerciement spécial pour les amis qui se reconnaîtront. N’hésitez pas à me communiquer vos remarques et suggestions, et surtout, amusez-vous !','Thank you to everyone taking the time to test this project. Special thanks to the friends who will recognise themselves. Feel free to send me your remarks and suggestions, and above all, have fun!']},
-{v:VERSION,t:['Nouveautés v0.49','What\'s new in v0.49'],b:['v0.49 : passives et caractères. Chaque joueur assez fort a une passive, choisie pour lui ou par toi dans sa fiche ; certains ont un trait de caractère qui joue selon le moment du match. Chaque race a sa technique.','v0.49: passives and character. Every strong enough player has a passive, picked for them or by you in their card; some have a character trait that depends on the moment of the match. Every race has its technique.']}
+{v:VERSION,t:['Nouveautés v0.50','What\'s new in v0.50'],b:['v0.50 : nouvelle adresse, ravagedking.github.io/BlitzManagerLive/. Tes parties et réglages sont repris tout seuls.','v0.50: new address, ravagedking.github.io/BlitzManagerLive/. Your games and settings carry over automatically.']}
 ];
 const TUTO={
 squad:[['Ton effectif','Your squad'],['Tes joueurs et leurs stats. Ouvre une fiche pour voir le radar et l’historique, et dépenser les points de talent gagnés à chaque niveau.','Your players and their stats. Open a sheet to see the radar and history, and to spend the talent points earned at each level.']],
@@ -4785,7 +4785,7 @@ function slotCopy(i,j){
 const v=slotRaw(i);UI.tm=0;UI.tc=null;
 const k=v!=null&&stor(SKEYS[j],v);UI.saved=peekAll();render();if(k)toast(T('t.m.cpdone',{n:j+1}));
 }
-const LKEY='blitz-manager-log';
+const LKEY='BlitzManager-log';
 const logEmpty=()=>({logv:LOG_V,parts:[]});
 const logScreen=()=>{const w=window.innerWidth||1280;return w<=700?'mobile':w<=1099?'tablette':'pc';};
 function logLoad(){
@@ -4846,7 +4846,7 @@ function logExportData(){
 const o=logLoad(),lp=o.parts[o.parts.length-1];
 const text=JSON.stringify({logv:LOG_V,v:VERSION,gv:(G&&G.v)||(lp&&lp.gv)||null,exportedAt:new Date().toISOString(),lang:PREFS.lang,scr:logScreen(),parts:o.parts});
 const d=new Date(),p2=n=>String(n).padStart(2,'0');
-return{text,name:`blitz-manager-log-${VERSION}-${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}.json`};
+return{text,name:`BlitzManager-log-${VERSION}-${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}.json`};
 }
 function logExport(){
 if(!logCount(logLoad())){toast(T('l.none'),true);return;}
@@ -7247,6 +7247,8 @@ case 'tsl':{const v=fixSlogan(el.value);if(v)u.sl=v;else delete u.sl;el.value=v;
 case 'ccol':{if(/^#[0-9a-fA-F]{6}$/.test(el.value)){setCrest(u,el.dataset.k,'c',el.value);save();render();}break;}
 }
 });
+function migKeys(){try{if(localStorage.getItem('BlitzManager-mig'))return;[...SKEYS,PKEY,LKEY].forEach(n=>{const v=localStorage.getItem(n.replace('BlitzManager','blitz-manager'));if(v!=null&&localStorage.getItem(n)==null)localStorage.setItem(n,v);});localStorage.setItem('BlitzManager-mig','1');}catch(e){}}
+migKeys();
 loadPrefs();
 UI.saved=peekAll();
 render();
