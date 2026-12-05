@@ -8,6 +8,14 @@ English version: [patchnoteEN.md](patchnoteEN.md)
 
 ---
 
+## v0.50 - Nouvelle adresse
+
+### Technique
+- Le jeu change d'adresse : https://ravagedking.github.io/BlitzManagerLive/ ; l'ancienne adresse ne répond plus.
+- Dans le même navigateur, tes parties, tes réglages et ton journal sont repris tout seuls au premier lancement ; rien n'est effacé.
+- Les fichiers exportés s'appellent désormais BlitzManager-... ; tes anciens fichiers d'export s'importent toujours.
+- Taille du fichier inchangée : 842 Ko. Simulation aussi rapide qu'avant.
+
 ## v0.49 - Passives et caractères
 
 ### Gameplay
