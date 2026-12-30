@@ -8,6 +8,27 @@ Version française : [patchnoteFR.md](patchnoteFR.md)
 
 ---
 
+## v0.51 - Progression tree
+
+### Gameplay
+- Progression tree: every player earns a point at levels 12, 16, 20, 24 and 28 and spends it in their card (Potential tab), or leaves it on Auto.
+- Three branches of three ranks: Mastery (a stronger passive, then a second passive), Techniques (cheaper, one more use, more effect) and Endurance (less fatigue, no more character malus, composure under 10 HP). The last rank can only be taken in one branch.
+- Opposing clubs and your Automatic mode now decide at every action: one decision in two in D3 and Semi-Pro, seven in ten in D2, all of them in D1 and Elite.
+- Techniques are picked automatically for every eligible player, your club included; the AI and Automatic mode use them too.
+
+### Balance
+- AI decision thresholds tuned to keep the league's benchmarks (goals, home wins, favourites in the lower divisions).
+
+### Interface
+- Tree section in the card's Potential tab, and a Tree section in the Rules.
+
+### Technical
+- Your games carry on: a player's tree stays on Auto until you change it.
+- File size: 852 KB (+ 10 KB). Simulation about as fast.
+
+### Fixes
+- Coach: the played formations table is no longer shown in yellow, and fits at 390 px.
+
 ## v0.50 - New address
 
 ### Technical

@@ -8,6 +8,27 @@ English version: [patchnoteEN.md](patchnoteEN.md)
 
 ---
 
+## v0.51 - Arbre de progression
+
+### Gameplay
+- Arbre de progression : chaque joueur gagne un point aux niveaux 12, 16, 20, 24 et 28 et le place dans sa fiche (onglet Potentiel), ou le laisse en Auto.
+- Trois branches de trois rangs : Maîtrise (passive plus forte, puis une seconde passive), Techniques (moins chères, un emploi de plus, plus d'effet) et Endurance (moins de fatigue, plus de malus de caractère, sang-froid sous 10 HP). Le dernier rang ne se prend que dans une branche.
+- Les clubs adverses et ton mode Automatique décident désormais à chaque action : une décision sur deux en D3 et en Semi-Pro, sept sur dix en D2, toutes en D1 et en Élite.
+- Les techniques se choisissent seules pour tous les joueurs qui y ont droit, ton club compris ; l'IA et l'Automatique les emploient aussi.
+
+### Équilibrage
+- Seuils de décision de l'IA réglés pour garder les repères de la ligue (buts, victoires à domicile, favoris en bas de tableau).
+
+### Interface
+- Rubrique Arbre dans l'onglet Potentiel de la fiche, et rubrique Arbre dans les Règles.
+
+### Technique
+- Tes parties continuent : l'arbre d'un joueur est en Auto tant que tu n'y touches pas.
+- Taille du fichier : 852 Ko (+ 10 Ko). Simulation à peu près aussi rapide.
+
+### Correctifs
+- Entraîneur : le tableau des compositions jouées ne s'affiche plus en jaune, et tient à 390 px.
+
 ## v0.50 - Nouvelle adresse
 
 ### Technique
